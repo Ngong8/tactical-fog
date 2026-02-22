@@ -1,0 +1,29 @@
+[gd_scene format=3 uid="uid://dssslmdn840ph"]
+
+[ext_resource type="Script" uid="uid://d63h1dv18ql0" path="res://Scripts/Projectile.gd" id="1_0tri7"]
+[ext_resource type="PackedScene" uid="uid://trlo0yacygqn" path="res://Scenes/HitBoxComponent.tscn" id="1_lal66"]
+[ext_resource type="Texture2D" uid="uid://kek0wb5tevex" path="res://Assets/Images/Kenney Particles Pack/Rotated/trace_06_rotated.png" id="2_0tri7"]
+[ext_resource type="PackedScene" uid="uid://cd8a2etqlpr6b" path="res://Scenes/VelocityComponent.tscn" id="4_ds7j7"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_lal66"]
+size = Vector2(16, 4)
+
+[node name="Projectile" type="Node2D" unique_id=2105059192]
+script = ExtResource("1_0tri7")
+
+[node name="TracerGraphics" type="Sprite2D" parent="." unique_id=492502704]
+modulate = Color(1, 1, 0.4745098, 1)
+scale = Vector2(0.15, 0.15)
+texture = ExtResource("2_0tri7")
+
+[node name="HitBoxComponent" parent="." unique_id=1462619325 node_paths=PackedStringArray("entity") instance=ExtResource("1_lal66")]
+position = Vector2(10, 0)
+entity = NodePath("..")
+spawn_sparks = true
+
+[node name="Col" type="CollisionShape2D" parent="HitBoxComponent" unique_id=1080979901]
+shape = SubResource("RectangleShape2D_lal66")
+debug_color = Color(0.8875366, 0.92104554, 0, 0.78431374)
+
+[node name="VelocityComponent" parent="." unique_id=1399239819 instance=ExtResource("4_ds7j7")]
+move_speed = 800.0

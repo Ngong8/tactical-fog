@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://cah7vxyhhgd76"]
+
+[ext_resource type="Script" uid="uid://dd32tcjceql2g" path="res://Scripts/StateMachine.gd" id="1_yvxkc"]
+
+[node name="StateMachine" type="Node" unique_id=2132724321]
+script = ExtResource("1_yvxkc")

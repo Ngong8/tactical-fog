@@ -1,0 +1,32 @@
+[gd_scene format=3 uid="uid://c4j1adx5n1t7q"]
+
+[ext_resource type="Script" uid="uid://b2hqleiidn8gu" path="res://Scripts/TestMusicArea.gd" id="1_yo3yr"]
+[ext_resource type="Texture2D" uid="uid://dv0o366qqugej" path="res://Assets/Images/Kenney Particles Pack/light_01.png" id="2_q6oxw"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_w0qho"]
+radius = 40.0
+
+[node name="TestMusicArea" type="Area2D" unique_id=1589826250]
+collision_layer = 0
+collision_mask = 4
+monitorable = false
+script = ExtResource("1_yo3yr")
+
+[node name="Col" type="CollisionShape2D" parent="." unique_id=104190964]
+shape = SubResource("CircleShape2D_w0qho")
+debug_color = Color(0.91422004, 8.759797e-05, 0.7188312, 0.41960785)
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1446917080]
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("2_q6oxw")
+
+[node name="Label" type="Label" parent="." unique_id=1770316573]
+offset_left = -100.0
+offset_top = -100.0
+offset_right = 100.0
+offset_bottom = -60.0
+text = "Music: <Main Menu>"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[connection signal="area_entered" from="." to="." method="_on_area_entered"]

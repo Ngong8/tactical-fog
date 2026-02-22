@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://bu25b2ygcc82s"
+path="res://.godot/imported/Boss Battle.ogg-6eea362a057d03c93fd0291145555758.oggvorbisstr"
+
+[deps]
+
+source_file="res://Assets/Music/Boss Battle.ogg"
+dest_files=["res://.godot/imported/Boss Battle.ogg-6eea362a057d03c93fd0291145555758.oggvorbisstr"]
+
+[params]
+
+loop=true
+loop_offset=0.0
+bpm=120.0
+beat_count=0
+bar_beats=4

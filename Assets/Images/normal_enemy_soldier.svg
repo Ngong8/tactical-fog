@@ -1,0 +1,136 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- Created with Inkscape (http://www.inkscape.org/) -->
+
+<svg
+   width="64"
+   height="64"
+   viewBox="0 0 64 64"
+   version="1.1"
+   id="svg1"
+   inkscape:version="1.4.3 (0d15f75, 2025-12-25)"
+   sodipodi:docname="normal_enemy_soldier.svg"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns:xlink="http://www.w3.org/1999/xlink"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <sodipodi:namedview
+     id="namedview1"
+     pagecolor="#505050"
+     bordercolor="#ffffff"
+     borderopacity="1"
+     inkscape:showpageshadow="0"
+     inkscape:pageopacity="0"
+     inkscape:pagecheckerboard="1"
+     inkscape:deskcolor="#505050"
+     inkscape:document-units="px"
+     inkscape:zoom="8"
+     inkscape:cx="18.8125"
+     inkscape:cy="26.5625"
+     inkscape:window-width="1920"
+     inkscape:window-height="991"
+     inkscape:window-x="-9"
+     inkscape:window-y="-9"
+     inkscape:window-maximized="1"
+     inkscape:current-layer="layer1" />
+  <defs
+     id="defs1">
+    <linearGradient
+       id="linearGradient22"
+       inkscape:collect="always">
+      <stop
+         style="stop-color:#b10000;stop-opacity:1;"
+         offset="0"
+         id="stop22" />
+      <stop
+         style="stop-color:#e51515;stop-opacity:1;"
+         offset="0.2"
+         id="stop24" />
+      <stop
+         style="stop-color:#e51515;stop-opacity:1;"
+         offset="0.80000001"
+         id="stop25" />
+      <stop
+         style="stop-color:#b10000;stop-opacity:1;"
+         offset="1"
+         id="stop23" />
+    </linearGradient>
+    <linearGradient
+       id="linearGradient20"
+       inkscape:collect="always">
+      <stop
+         style="stop-color:#b10000;stop-opacity:1;"
+         offset="0"
+         id="stop20" />
+      <stop
+         style="stop-color:#eb3535;stop-opacity:1;"
+         offset="1"
+         id="stop21" />
+    </linearGradient>
+    <linearGradient
+       inkscape:collect="always"
+       xlink:href="#linearGradient20"
+       id="linearGradient21"
+       x1="30.8125"
+       y1="3.0625"
+       x2="30.8125"
+       y2="9.9375"
+       gradientUnits="userSpaceOnUse" />
+    <linearGradient
+       inkscape:collect="always"
+       xlink:href="#linearGradient22"
+       id="linearGradient23"
+       x1="12"
+       y1="36"
+       x2="52"
+       y2="36"
+       gradientUnits="userSpaceOnUse" />
+  </defs>
+  <g
+     inkscape:label="Layer 1"
+     inkscape:groupmode="layer"
+     id="layer1">
+    <path
+       style="fill:url(#linearGradient21);stroke-width:4;stroke-linecap:round"
+       d="m 20,0 h 24 l 4,8 H 16 Z"
+       id="path5"
+       sodipodi:nodetypes="ccccc"
+       inkscape:label="Helmet" />
+    <rect
+       style="fill:#ffbaa8;fill-opacity:1;stroke-width:4.45183;stroke-linecap:round"
+       id="rect5"
+       width="20"
+       height="16"
+       x="22"
+       y="8"
+       ry="0"
+       inkscape:label="Head" />
+    <rect
+       style="fill:url(#linearGradient23);fill-opacity:1;stroke-width:3.69586;stroke-linecap:round"
+       id="rect6"
+       width="40"
+       height="24"
+       x="12"
+       y="24"
+       ry="2.3691909"
+       inkscape:label="Torso" />
+    <rect
+       style="fill:#c9b5b5;fill-opacity:1;stroke-width:4.50749;stroke-linecap:round"
+       id="rect21"
+       width="10"
+       height="15"
+       x="17.5"
+       y="49"
+       ry="2.851804"
+       inkscape:label="Leg1" />
+    <rect
+       style="fill:#c9b5b5;fill-opacity:1;stroke-width:4.50749;stroke-linecap:round"
+       id="rect22"
+       width="10"
+       height="15"
+       x="36.5"
+       y="49"
+       ry="2.851804"
+       inkscape:label="Leg2" />
+  </g>
+</svg>

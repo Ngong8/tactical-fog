@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://dgy5hywjxgopx"]
+
+[ext_resource type="Script" uid="uid://bog2ohlm2qy3l" path="res://Scripts/SelectableArea.gd" id="1_7vlul"]
+[ext_resource type="Texture2D" uid="uid://b3trgidwi66pw" path="res://Assets/Images/Kenney Particles Pack/circle_03.png" id="2_do6kt"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_7vlul"]
+size = Vector2(40, 40)
+
+[node name="SelectableArea" type="Area2D" unique_id=1493470753 groups=["Selectable"]]
+collision_layer = 4
+collision_mask = 0
+monitoring = false
+script = ExtResource("1_7vlul")
+
+[node name="Col" type="CollisionShape2D" parent="." unique_id=659582129]
+shape = SubResource("RectangleShape2D_7vlul")
+debug_color = Color(0.29803923, 0.68235296, 0, 0.5882353)
+
+[node name="CircleSelectGraphics" type="Sprite2D" parent="." unique_id=2045445938]
+modulate = Color(0, 1, 0, 0.78431374)
+position = Vector2(0, 8)
+scale = Vector2(0.1, 0.05)
+texture = ExtResource("2_do6kt")

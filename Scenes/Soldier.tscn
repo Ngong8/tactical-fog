@@ -1,0 +1,314 @@
+[gd_scene format=3 uid="uid://b40oo75c1cyej"]
+
+[ext_resource type="Script" uid="uid://cxbl6peh7y857" path="res://Scripts/Soldier.gd" id="1_uuyjk"]
+[ext_resource type="Texture2D" uid="uid://cdgmwgmjb6grv" path="res://Assets/Images/normal_soldier.svg" id="2_fvs4j"]
+[ext_resource type="Texture2D" uid="uid://b3trgidwi66pw" path="res://Assets/Images/Kenney Particles Pack/circle_03.png" id="2_uuvuf"]
+[ext_resource type="PackedScene" uid="uid://b1s8lnh784nyp" path="res://Scenes/HurtBoxComponent.tscn" id="3_fvs4j"]
+[ext_resource type="Texture2D" uid="uid://dxiss6jbd8cn4" path="res://Assets/Images/heavy_soldier.svg" id="3_pxhjr"]
+[ext_resource type="PackedScene" uid="uid://cvuft4rj0q27i" path="res://Scenes/WeaponComponent.tscn" id="4_pxhjr"]
+[ext_resource type="PackedScene" uid="uid://cd8a2etqlpr6b" path="res://Scenes/VelocityComponent.tscn" id="5_u8a5c"]
+[ext_resource type="Texture2D" uid="uid://ci0ov36l2p7ie" path="res://Assets/Images/normal_enemy_soldier.svg" id="6_yu1xx"]
+[ext_resource type="Texture2D" uid="uid://bwdepey6d5txg" path="res://Assets/Images/heavy_enemy_soldier.svg" id="7_h3tx7"]
+[ext_resource type="Texture2D" uid="uid://s35ndgg70nbj" path="res://Assets/Images/specialist_enemy_soldier.svg" id="8_cdky8"]
+[ext_resource type="Texture2D" uid="uid://snt6slbrw357" path="res://Assets/Images/specialist_soldier.svg" id="8_pxhjr"]
+[ext_resource type="PackedScene" uid="uid://dgy5hywjxgopx" path="res://Scenes/SelectableArea.tscn" id="9_u8a5c"]
+[ext_resource type="PackedScene" uid="uid://cah7vxyhhgd76" path="res://Scenes/StateMachine.tscn" id="10_cdky8"]
+[ext_resource type="Theme" uid="uid://jp1dpvh0j8ag" path="res://Assets/UIs/GeneralUITheme.theme" id="13_h3tx7"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_h3tx7"]
+radius = 16.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_dewec"]
+size = Vector2(28, 28)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_h3tx7"]
+bg_color = Color(0, 0, 0, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0, 0, 0, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_cdky8"]
+bg_color = Color(0.9838553, 0.72029895, 0, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0, 0, 0, 0)
+
+[sub_resource type="Animation" id="Animation_yu1xx"]
+resource_name = "Dying"
+step = 0.01
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.15, 0.5, 1),
+"transitions": PackedFloat32Array(1, 1, -0.5, 1),
+"update": 0,
+"values": [0.0, 0.0, -1.5707963267948966, -1.5707963267948966]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("AllyGraphics:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.14, 0.25, 1),
+"transitions": PackedFloat32Array(1, -2, -0.5, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(0, -20), Vector2(0, 0), Vector2(0, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("EnemyGraphics:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.14, 0.25, 1),
+"transitions": PackedFloat32Array(1, -2, -0.5, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(0, -20), Vector2(0, 0), Vector2(0, 0)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("WeaponComponent:position")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.13999999, 0.25, 1),
+"transitions": PackedFloat32Array(1, -2, -0.5, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(0, -20), Vector2(0, 0), Vector2(0, 0)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath(".:modulate")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 0.7, 0.95, 1),
+"transitions": PackedFloat32Array(1, 1, -2, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 0), Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_h3tx7"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("AllyGraphics:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("EnemyGraphics:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("WeaponComponent:position")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath(".:modulate")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_cdky8"]
+_data = {
+&"Dying": SubResource("Animation_yu1xx"),
+&"RESET": SubResource("Animation_h3tx7")
+}
+
+[node name="Soldier" type="CharacterBody2D" unique_id=122261603 node_paths=PackedStringArray("weapon_component", "velocity_component", "hurt_box_component") groups=["Units"]]
+z_index = 5
+collision_layer = 4
+collision_mask = 5
+script = ExtResource("1_uuyjk")
+weapon_component = NodePath("WeaponComponent")
+velocity_component = NodePath("VelocityComponent")
+hurt_box_component = NodePath("HurtBoxComponent")
+
+[node name="SelectableArea" parent="." unique_id=1493470753 instance=ExtResource("9_u8a5c")]
+position = Vector2(0, 12)
+
+[node name="AllyGraphics" type="Node2D" parent="." unique_id=2033410035]
+
+[node name="NormalGraphics" type="Sprite2D" parent="AllyGraphics" unique_id=1633003328]
+unique_name_in_owner = true
+scale = Vector2(0.75, 0.75)
+texture = ExtResource("2_fvs4j")
+
+[node name="HeavyGraphics" type="Sprite2D" parent="AllyGraphics" unique_id=713736498]
+unique_name_in_owner = true
+scale = Vector2(0.75, 0.75)
+texture = ExtResource("3_pxhjr")
+
+[node name="SpecialistGraphics" type="Sprite2D" parent="AllyGraphics" unique_id=1569461786]
+unique_name_in_owner = true
+scale = Vector2(0.75, 0.75)
+texture = ExtResource("8_pxhjr")
+
+[node name="EnemyGraphics" type="Node2D" parent="." unique_id=8066858]
+
+[node name="NormalEnemyGraphics" type="Sprite2D" parent="EnemyGraphics" unique_id=1809579810]
+unique_name_in_owner = true
+scale = Vector2(0.75, 0.75)
+texture = ExtResource("6_yu1xx")
+
+[node name="HeavyEnemyGraphics" type="Sprite2D" parent="EnemyGraphics" unique_id=1531671941]
+unique_name_in_owner = true
+scale = Vector2(0.75, 0.75)
+texture = ExtResource("7_h3tx7")
+
+[node name="SpecialistEnemyGraphics" type="Sprite2D" parent="EnemyGraphics" unique_id=182073310]
+unique_name_in_owner = true
+scale = Vector2(0.75, 0.75)
+texture = ExtResource("8_cdky8")
+
+[node name="TestGraphics" type="Sprite2D" parent="." unique_id=1691422195]
+visible = false
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("2_uuvuf")
+
+[node name="Col" type="CollisionShape2D" parent="." unique_id=1072709506]
+position = Vector2(0, 8)
+shape = SubResource("CircleShape2D_h3tx7")
+
+[node name="StateMachine" parent="." unique_id=2132724321 instance=ExtResource("10_cdky8")]
+
+[node name="HurtBoxComponent" parent="." unique_id=547648606 node_paths=PackedStringArray("health_bar", "armor_bar") instance=ExtResource("3_fvs4j")]
+position = Vector2(0, 8)
+collision_layer = 4
+collision_mask = 0
+input_pickable = false
+monitoring = false
+health_point = 50
+health_bar = NodePath("../HealthBar")
+armor_bar = NodePath("../ArmorBar")
+
+[node name="Col" type="CollisionShape2D" parent="HurtBoxComponent" unique_id=945072239]
+shape = SubResource("RectangleShape2D_dewec")
+debug_color = Color(0.972549, 0, 0, 0.41960785)
+
+[node name="WeaponComponent" parent="." unique_id=124421486 node_paths=PackedStringArray("entity") instance=ExtResource("4_pxhjr")]
+entity = NodePath("..")
+team_type = "Ally"
+
+[node name="VelocityComponent" parent="." unique_id=1399239819 node_paths=PackedStringArray("entity") instance=ExtResource("5_u8a5c")]
+entity = NodePath("..")
+move_speed = 100.0
+
+[node name="HealthBar" type="ProgressBar" parent="." unique_id=286023939]
+top_level = true
+custom_minimum_size = Vector2(60, 0)
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -1000.0
+offset_top = -50.0
+offset_right = -920.0
+offset_bottom = -30.0
+grow_horizontal = 2
+theme = ExtResource("13_h3tx7")
+step = 1.0
+value = 30.0
+show_percentage = false
+
+[node name="Label" type="Label" parent="HealthBar" unique_id=1481450351]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 14
+text = "30"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ArmorBar" type="ProgressBar" parent="." unique_id=316961152]
+top_level = true
+custom_minimum_size = Vector2(60, 0)
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -1000.0
+offset_top = -62.0
+offset_right = -920.0
+offset_bottom = -50.0
+grow_horizontal = 2
+theme = ExtResource("13_h3tx7")
+theme_override_styles/background = SubResource("StyleBoxFlat_h3tx7")
+theme_override_styles/fill = SubResource("StyleBoxFlat_cdky8")
+max_value = 5.0
+step = 1.0
+value = 3.0
+show_percentage = false
+
+[node name="Label" type="Label" parent="ArmorBar" unique_id=499161661]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 10
+text = "3"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="AnimPlayer" type="AnimationPlayer" parent="." unique_id=1651423505]
+libraries/ = SubResource("AnimationLibrary_cdky8")
+
+[connection signal="zero_health" from="HurtBoxComponent" to="." method="_on_HurtBoxComponent_zero_health"]

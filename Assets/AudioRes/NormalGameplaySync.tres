@@ -1,0 +1,11 @@
+[gd_resource type="AudioStreamSynchronized" format=3 uid="uid://decahw1ge3358"]
+
+[ext_resource type="AudioStream" uid="uid://callytjfth4ex" path="res://Assets/Music/402512__sirkoto51__science-fiction-loop-1.wav" id="2_41xjg"]
+[ext_resource type="AudioStream" uid="uid://bfgb0fuq72i0s" path="res://Assets/Music/427452__sirkoto51__atmospheric-ambiance-loop-3.wav" id="3_xb6kj"]
+
+[resource]
+stream_count = 2
+stream_0/stream = ExtResource("2_41xjg")
+stream_0/volume = 0.0
+stream_1/stream = ExtResource("3_xb6kj")
+stream_1/volume = -60.0

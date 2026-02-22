@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- Created with Inkscape (http://www.inkscape.org/) -->
+
+<svg
+   width="32"
+   height="32"
+   viewBox="0 0 32 32"
+   version="1.1"
+   id="svg1"
+   inkscape:version="1.4.3 (0d15f75, 2025-12-25)"
+   sodipodi:docname="Piercinggun.svg"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <sodipodi:namedview
+     id="namedview1"
+     pagecolor="#505050"
+     bordercolor="#ffffff"
+     borderopacity="1"
+     inkscape:showpageshadow="0"
+     inkscape:pageopacity="0"
+     inkscape:pagecheckerboard="1"
+     inkscape:deskcolor="#505050"
+     inkscape:document-units="px"
+     inkscape:zoom="24.15625"
+     inkscape:cx="8.6313066"
+     inkscape:cy="15.254851"
+     inkscape:window-width="1920"
+     inkscape:window-height="991"
+     inkscape:window-x="-9"
+     inkscape:window-y="-9"
+     inkscape:window-maximized="1"
+     inkscape:current-layer="layer1"
+     showguides="true" />
+  <defs
+     id="defs1" />
+  <g
+     inkscape:label="Layer 1"
+     inkscape:groupmode="layer"
+     id="layer1">
+    <rect
+       style="fill:#d9d9d9;fill-opacity:1;stroke:#000000;stroke-width:1.054;stroke-linejoin:round;stroke-dasharray:none;paint-order:stroke fill markers"
+       id="rect3"
+       width="3.9460001"
+       height="0.94600171"
+       x="27.527"
+       y="12.527"
+       ry="0.23837723"
+       inkscape:label="Barrel" />
+    <rect
+       style="fill:#aa0000;fill-opacity:1;stroke:#000000;stroke-width:1.02747;stroke-linejoin:round;stroke-dasharray:none;paint-order:stroke fill markers"
+       id="rect7"
+       width="2.9725323"
+       height="2.9725304"
+       x="11.513735"
+       y="15.013735"
+       ry="0.3167285"
+       inkscape:label="Trigger" />
+    <rect
+       style="fill:#d9d9d9;fill-opacity:1;stroke:#000000;stroke-width:0.97195;stroke-linejoin:round;stroke-dasharray:none;paint-order:stroke fill markers"
+       id="rect6"
+       width="3.0280499"
+       height="7.0280499"
+       x="12.803976"
+       y="11.28445"
+       ry="0.29112217"
+       inkscape:label="Handle"
+       transform="rotate(15)" />
+    <path
+       style="fill:#f2f2f2;fill-opacity:1;stroke:#000000;stroke-width:1;stroke-linejoin:round;stroke-dasharray:none;paint-order:stroke fill markers"
+       d="m 1,11.5 h 7 v 2 l -5.5,1 -1.5,4.249643 z"
+       id="path5"
+       sodipodi:nodetypes="cccccc"
+       inkscape:label="Stock" />
+    <rect
+       style="fill:#bfbfbf;fill-opacity:1;stroke:#000000;stroke-width:0.930995;stroke-linejoin:round;stroke-dasharray:none;paint-order:stroke fill markers"
+       id="rect5"
+       width="1.0690055"
+       height="3.069005"
+       x="19.465498"
+       y="8.465498"
+       ry="0.29041731"
+       inkscape:label="ScopePillar" />
+    <rect
+       style="fill:#ffffff;fill-opacity:1;stroke:#000000;stroke-width:1.19767;stroke-linejoin:round;paint-order:stroke fill markers"
+       id="rect1"
+       width="20.80233"
+       height="4.8023286"
+       x="7.598835"
+       y="10.598836"
+       ry="0.2892428"
+       inkscape:label="Body" />
+    <rect
+       style="fill:#8cffe8;fill-opacity:1;stroke:#000000;stroke-width:1.03826;stroke-linecap:butt;stroke-linejoin:round;stroke-dasharray:none;stroke-opacity:1;paint-order:stroke fill markers"
+       id="rect2"
+       width="6.9617333"
+       height="1.9617397"
+       x="17.519131"
+       y="11.51913"
+       ry="0.53916913"
+       rx="0"
+       inkscape:label="EnergyBar" />
+    <rect
+       style="fill:#cccccc;fill-opacity:1;stroke:#000000;stroke-width:0.816411;stroke-linejoin:round;stroke-dasharray:none;paint-order:stroke fill markers"
+       id="rect4"
+       width="11.18359"
+       height="1.1835891"
+       x="14.408205"
+       y="7.4082055"
+       ry="0.32654148"
+       rx="0.95469671"
+       inkscape:label="Scope" />
+  </g>
+</svg>
