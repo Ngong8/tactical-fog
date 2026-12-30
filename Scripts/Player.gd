@@ -9,7 +9,6 @@ class_name Player
 
 ##The [code]is_gained_control[/code] flag is to determine should the player gain control to move around at will.
 var is_gained_control : bool = false
-var game_slow_down : bool = false
 var is_in_cmd_mode : bool = false
 
 var selected_units : Array = []
@@ -47,13 +46,6 @@ func _input(event: InputEvent) -> void:
 	if event.is_action_pressed("toggle_cmd_mode"):
 		is_in_cmd_mode = !is_in_cmd_mode
 
-	if event.is_action_pressed("toggle_game_slowdown"):
-		game_slow_down = !game_slow_down
-		Engine.time_scale = 0.2 if game_slow_down else 1.0
-
-		AudioServer.set_bus_effect_enabled(1,0,game_slow_down)
-		AudioServer.set_bus_effect_enabled(2,0,game_slow_down)
-	
 	if is_in_cmd_mode and event.is_action_pressed("select_unit"):
 		var mouse_pos : Vector2 = get_global_mouse_position()
 		var space_state : PhysicsDirectSpaceState2D = get_world_2d().direct_space_state
@@ -85,7 +77,7 @@ func _physics_process(delta: float) -> void:
 func _end_gameplay() -> void:
 	is_gained_control = false
 	is_in_cmd_mode = false
-	game_slow_down = false
+	#game_slow_down = false
 	return
 
 func _on_HurtBoxComponent_zero_health() -> void:
@@ -96,6 +88,7 @@ func _on_HurtBoxComponent_zero_health() -> void:
 	await get_tree().create_timer(2.0).timeout
 	#AudioServer.set_bus_effect_enabled(1,1,true)
 	AudioServer.set_bus_effect_enabled(2,1,true)
+	AudioServer.set_bus_effect_enabled(2,2,true)
 	AudioServer.set_bus_effect_enabled(1,0,false)
 	AudioServer.set_bus_effect_enabled(2,0,false)
 	return

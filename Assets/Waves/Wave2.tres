@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="ChoiceList" format=3 uid="uid://ttpqxi4cdcvc"]
+
+[ext_resource type="Script" uid="uid://dkjljvs88cj6n" path="res://Scripts/WaveChoice.gd" id="1_a23rk"]
+[ext_resource type="Script" uid="uid://b3ordqa4nfnac" path="res://Scripts/ChoiceList.gd" id="1_iur8i"]
+[ext_resource type="Resource" uid="uid://dgi4qqpac7tdt" path="res://Assets/Waves/AllyWave2_2.tres" id="2_dqsoh"]
+[ext_resource type="Resource" uid="uid://benjl5h55srly" path="res://Assets/Waves/EnemyWave2_1.tres" id="3_s4hbx"]
+[ext_resource type="Resource" uid="uid://birdadss4ssfj" path="res://Assets/Waves/PlayerWave2_1.tres" id="3_sw00u"]
+[ext_resource type="Resource" uid="uid://dd1p2pidk4nlq" path="res://Assets/Waves/PlayerWave2_2.tres" id="4_s4hbx"]
+[ext_resource type="Resource" uid="uid://cwf2ssnrn3xpt" path="res://Assets/Waves/EnemyWave2_2.tres" id="4_yjcbf"]
+[ext_resource type="Resource" uid="uid://bcea4xiipp8i4" path="res://Assets/Waves/EnemyWave2_3.tres" id="5_e0ekd"]
+[ext_resource type="Resource" uid="uid://corb70lm5s71f" path="res://Assets/Waves/PlayerWave2_3.tres" id="5_yjcbf"]
+
+[resource]
+script = ExtResource("1_iur8i")
+choice_name = Array[String](["Auto-rapid muzzle", "Lost comrades found", "Long rifle barrel"])
+player_choices = Array[ExtResource("1_a23rk")]([ExtResource("3_sw00u"), ExtResource("4_s4hbx"), ExtResource("5_yjcbf")])
+ally_choices = Array[ExtResource("1_a23rk")]([null, ExtResource("2_dqsoh"), null])
+enemy_choices = Array[ExtResource("1_a23rk")]([ExtResource("3_s4hbx"), ExtResource("4_yjcbf"), ExtResource("5_e0ekd")])
+metadata/_custom_type_script = "uid://b3ordqa4nfnac"

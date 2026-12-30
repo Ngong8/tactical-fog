@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="WaveChoice" format=3 uid="uid://dgi4qqpac7tdt"]
+
+[ext_resource type="Script" uid="uid://dkjljvs88cj6n" path="res://Scripts/WaveChoice.gd" id="1_644bp"]
+
+[resource]
+script = ExtResource("1_644bp")
+description = "Auto-gun spread tighter by 0.05 degree(s) and firing delay decreased by 0.01s
+Acquire 1 normal unit and 1 heavy unit for player side."
+auto_spread = 0.05
+auto_fire_rate = 0.01
+units = {
+"Heavy": 1,
+"Normal": 1,
+"Specialist": 0
+}
+normal_units = 1
+heavy_units = 1
+metadata/_custom_type_script = "uid://dkjljvs88cj6n"

@@ -1,0 +1,33 @@
+[gd_scene format=3 uid="uid://bftpkyv2xfwgu"]
+
+[ext_resource type="Texture2D" uid="uid://3n116hr12qyr" path="res://Assets/Images/Kenney Particles Pack/circle_05.png" id="1_16hru"]
+[ext_resource type="Texture2D" uid="uid://bgf3t67wwh5oa" path="res://Assets/Images/Kenney Scifi RTS/scifiEnvironment_16.png" id="1_kn0js"]
+[ext_resource type="Script" uid="uid://4y1aq8gatobv" path="res://Scripts/PlantDecoration.gd" id="1_yyp7m"]
+[ext_resource type="PackedScene" uid="uid://b1s8lnh784nyp" path="res://Scenes/HurtBoxComponent.tscn" id="2_16hru"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_yyp7m"]
+size = Vector2(8, 8)
+
+[node name="PlantDecoration" type="Node2D" unique_id=749386304 node_paths=PackedStringArray("hurt_box_component") groups=["Decoration"]]
+script = ExtResource("1_yyp7m")
+hurt_box_component = NodePath("HurtBoxComponent")
+
+[node name="SmallShadow" type="Sprite2D" parent="." unique_id=1437431593]
+modulate = Color(0, 0, 0, 0.3137255)
+position = Vector2(0, 6)
+scale = Vector2(0.05, 0.05)
+texture = ExtResource("1_16hru")
+
+[node name="Grass" type="Sprite2D" parent="." unique_id=1024734035]
+texture = ExtResource("1_kn0js")
+
+[node name="HurtBoxComponent" parent="." unique_id=547648606 instance=ExtResource("2_16hru")]
+position = Vector2(0, 4)
+own_name = "Decoration"
+health_point = 10
+
+[node name="Col" type="CollisionShape2D" parent="HurtBoxComponent" unique_id=95803663]
+shape = SubResource("RectangleShape2D_yyp7m")
+debug_color = Color(0.96945816, 0.17724425, 0, 0.41960785)
+
+[connection signal="zero_health" from="HurtBoxComponent" to="." method="_on_HurtBoxComponent_zero_health"]

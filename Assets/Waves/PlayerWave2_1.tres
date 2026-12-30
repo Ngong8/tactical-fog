@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="WaveChoice" format=3 uid="uid://birdadss4ssfj"]
+
+[ext_resource type="Script" uid="uid://dkjljvs88cj6n" path="res://Scripts/WaveChoice.gd" id="1_2ollt"]
+
+[resource]
+script = ExtResource("1_2ollt")
+description = "Auto-gun firing delay decreased by 0.02s
+You picked up a new weapon: Scatter gun"
+weapon_reward = 1
+auto_fire_rate = 0.02
+metadata/_custom_type_script = "uid://dkjljvs88cj6n"

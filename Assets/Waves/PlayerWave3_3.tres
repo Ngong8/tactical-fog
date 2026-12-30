@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="WaveChoice" format=3 uid="uid://cqvabw2ul1x80"]
+
+[ext_resource type="Script" uid="uid://dkjljvs88cj6n" path="res://Scripts/WaveChoice.gd" id="1_u44fy"]
+
+[resource]
+script = ExtResource("1_u44fy")
+description = "Auto-gun spread decreased by 0.15 degree(s)
+Scatter gun spread decreased by 0.3 degree(s) and increased attack damage by 1"
+auto_spread = 0.15
+scatter_spread = 0.3
+scatter_damage = 1
+metadata/_custom_type_script = "uid://dkjljvs88cj6n"

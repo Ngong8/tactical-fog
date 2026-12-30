@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- Created with Inkscape (http://www.inkscape.org/) -->
+
+<svg
+   width="128"
+   height="64"
+   viewBox="0 0 128 64"
+   version="1.1"
+   id="svg1"
+   inkscape:version="1.4.3 (0d15f75, 2025-12-25)"
+   sodipodi:docname="slow_down_icon.svg"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <sodipodi:namedview
+     id="namedview1"
+     pagecolor="#505050"
+     bordercolor="#ffffff"
+     borderopacity="1"
+     inkscape:showpageshadow="0"
+     inkscape:pageopacity="0"
+     inkscape:pagecheckerboard="1"
+     inkscape:deskcolor="#505050"
+     inkscape:document-units="px"
+     inkscape:zoom="5.656854"
+     inkscape:cx="61.783458"
+     inkscape:cy="43.752234"
+     inkscape:window-width="1920"
+     inkscape:window-height="991"
+     inkscape:window-x="-9"
+     inkscape:window-y="-9"
+     inkscape:window-maximized="1"
+     inkscape:current-layer="layer1" />
+  <defs
+     id="defs1">
+    <linearGradient
+       id="linearGradient106">
+      <stop
+         style="stop-color:#81f3f0;stop-opacity:1;"
+         offset="0.31171548"
+         id="stop108" />
+      <stop
+         style="stop-color:#91dbd3;stop-opacity:0;"
+         offset="1"
+         id="stop109" />
+    </linearGradient>
+    <linearGradient
+       id="linearGradient106-1"
+       inkscape:swatch="gradient">
+      <stop
+         style="stop-color:#ffffff;stop-opacity:1;"
+         offset="0"
+         id="stop106" />
+      <stop
+         style="stop-color:#7dd4b6;stop-opacity:0;"
+         offset="1"
+         id="stop107" />
+    </linearGradient>
+    <rect
+       x="31.947519"
+       y="49.37344"
+       width="65.347198"
+       height="32.492081"
+       id="rect4" />
+  </defs>
+  <g
+     inkscape:label="Layer 1"
+     inkscape:groupmode="layer"
+     id="layer1">
+    <rect
+       style="fill:#e76f2e;fill-opacity:1;stroke:#2f1307;stroke-width:6.22204;stroke-linecap:square;stroke-linejoin:bevel;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;paint-order:fill markers stroke"
+       id="rect1"
+       width="121.77796"
+       height="41.777962"
+       x="3.1110208"
+       y="11.11102"
+       ry="0.57164234"
+       rx="0" />
+    <text
+       xml:space="preserve"
+       style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:22px;line-height:0.785716px;font-family:'Glitch Slap';-inkscape-font-specification:'Glitch Slap';text-align:start;writing-mode:lr-tb;direction:ltr;text-anchor:start;display:inline;fill:#ffffff;fill-opacity:0;stroke:#2f1307;stroke-width:1.5;stroke-linecap:square;stroke-linejoin:bevel;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;paint-order:fill markers stroke"
+       x="14.75"
+       y="35.789062"
+       id="text1"><tspan
+         sodipodi:role="line"
+         id="tspan1"
+         x="14.75"
+         y="35.789062"
+         style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:22px;line-height:0.785716px;font-family:'Glitch Slap';-inkscape-font-specification:'Glitch Slap';fill:#ffffff;fill-opacity:0;stroke:#2f1307;stroke-width:1.5;stroke-dasharray:none;stroke-opacity:1">Spacebar</tspan></text>
+    <rect
+       style="fill:#2f1307;fill-opacity:1;stroke:none;stroke-width:1.75938;stroke-dasharray:none;stroke-opacity:1;paint-order:fill markers stroke"
+       id="rect2"
+       width="100"
+       height="4"
+       x="14"
+       y="43"
+       ry="0.60967094"
+       rx="0.48613593" />
+    <path
+       d="m 23.34375,20.75 q 4.296875,0 4.296875,4.296875 h -2.148438 q 0,-2.148438 -2.148437,-2.148438 h -4.296875 q -2.148438,0 -2.148438,1.450196 0,1.450195 5.371094,3.061523 5.371094,1.611328 5.371094,4.995117 0,3.383789 -4.296875,3.383789 h -4.296875 q -4.296875,0 -4.296875,-4.296875 h 2.148437 q 0,2.148438 2.148438,2.148438 h 4.296875 q 2.148437,0 2.148437,-1.450195 0,-1.450196 -5.371093,-3.061524 Q 14.75,27.517578 14.75,24.133789 14.75,20.75 19.046875,20.75 Z m 10.140625,6.445312 q -2.148438,0 -2.148438,2.148438 v 2.148437 q 0,2.148438 2.148438,2.148438 h 2.148437 q 2.148438,0 2.148438,-2.148438 V 29.34375 q 0,-2.148438 -2.148438,-2.148438 z M 29.1875,29.34375 q 0,-4.296875 4.296875,-4.296875 h 2.148437 q 4.296875,0 4.296875,4.296875 v 2.148437 q 0,4.296875 -4.296875,4.296875 h -2.148437 q -1.256836,0 -2.148438,-0.365234 v 4.662109 H 29.1875 Z M 46.375,27.195312 q -2.148438,0 -2.148438,2.148438 v 2.148437 q 0,2.148438 2.148438,2.148438 h 4.296875 V 29.34375 q 0,-2.148438 -2.148438,-2.148438 z m -4.296875,2.148438 q 0,-4.296875 4.296875,-4.296875 h 2.148437 q 4.296875,0 4.296875,4.296875 v 6.445312 H 46.375 q -4.296875,0 -4.296875,-4.296875 z m 19.443359,4.296875 q 2.148438,0 2.148438,-2.148438 h 2.148437 q 0,4.296875 -4.296875,4.296875 h -2.148437 q -4.296875,0 -4.296875,-4.296875 V 29.34375 q 0,-4.296875 4.296875,-4.296875 h 2.148437 q 4.296875,0 4.296875,4.296875 h -2.148437 q 0,-2.148438 -2.148438,-2.148438 h -2.148437 q -2.148438,0 -2.148438,2.148438 v 2.148437 q 0,2.148438 2.148438,2.148438 z m 8.59375,-4.296875 h 6.445313 q 0,-2.148438 -2.148438,-2.148438 h -2.148437 q -2.148438,0 -2.148438,2.148438 z m 2.148438,4.296875 h 5.371094 v 2.148437 h -5.371094 q -4.296875,0 -4.296875,-4.296875 V 29.34375 q 0,-4.296875 4.296875,-4.296875 h 2.148437 q 4.296875,0 4.296875,4.296875 v 2.148437 h -8.59375 q 0,2.148438 2.148438,2.148438 z m 12.998047,2.148437 q -4.296875,0 -4.296875,-4.296875 V 20.75 h 2.148437 v 4.662109 q 0.891602,-0.365234 2.148438,-0.365234 h 2.148437 q 4.296875,0 4.296875,4.296875 v 2.148437 q 0,4.296875 -4.296875,4.296875 z m -2.148438,-4.296875 q 0,2.148438 2.148438,2.148438 h 2.148437 q 2.148438,0 2.148438,-2.148438 V 29.34375 q 0,-2.148438 -2.148438,-2.148438 h -2.148437 q -2.148438,0 -2.148438,2.148438 z m 15.039063,-4.296875 q -2.148438,0 -2.148438,2.148438 v 2.148437 q 0,2.148438 2.148438,2.148438 h 4.296876 V 29.34375 q 0,-2.148438 -2.14844,-2.148438 z m -4.296875,2.148438 q 0,-4.296875 4.296875,-4.296875 h 2.148436 q 4.29688,0 4.29688,4.296875 v 6.445312 h -6.445316 q -4.296875,0 -4.296875,-4.296875 z m 15.597661,0 v 6.445312 h -2.14844 V 29.34375 q 0,-4.296875 4.29687,-4.296875 H 113.75 v 2.148437 h -2.14844 q -2.14843,0 -2.14843,2.148438 z"
+       id="text2"
+       style="font-size:22px;line-height:0.785716px;font-family:'Glitch Slap';-inkscape-font-specification:'Glitch Slap';fill:#ffffff;fill-opacity:0;stroke:#2f1307;stroke-width:1.5;stroke-linecap:square;stroke-linejoin:bevel;paint-order:fill markers stroke"
+       aria-label="Spacebar" />
+  </g>
+</svg>

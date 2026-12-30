@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://d1070o2636tbj" path="res://Scripts/Player.gd" id="1_kyqiw"]
 [ext_resource type="Texture2D" uid="uid://b3trgidwi66pw" path="res://Assets/Images/Kenney Particles Pack/circle_03.png" id="1_rpqav"]
+[ext_resource type="Texture2D" uid="uid://3n116hr12qyr" path="res://Assets/Images/Kenney Particles Pack/circle_05.png" id="2_megsn"]
 [ext_resource type="Texture2D" uid="uid://dxiss6jbd8cn4" path="res://Assets/Images/heavy_soldier.svg" id="2_nn08x"]
 [ext_resource type="Texture2D" uid="uid://snt6slbrw357" path="res://Assets/Images/specialist_soldier.svg" id="3_52ee3"]
 [ext_resource type="PackedScene" uid="uid://b1s8lnh784nyp" path="res://Scenes/HurtBoxComponent.tscn" id="3_gntrk"]
@@ -10,7 +11,7 @@
 [ext_resource type="Theme" uid="uid://jp1dpvh0j8ag" path="res://Assets/UIs/GeneralUITheme.theme" id="8_bhhdu"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_bhhdu"]
-radius = 20.0
+radius = 5.0
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_dewec"]
 size = Vector2(30, 32)
@@ -32,13 +33,20 @@ border_width_bottom = 2
 border_color = Color(0, 0, 0, 0)
 
 [node name="Player" type="CharacterBody2D" unique_id=122261603 node_paths=PackedStringArray("velocity_component", "weapon_component", "hurt_box_component")]
-z_index = 5
 collision_layer = 4
 collision_mask = 5
 script = ExtResource("1_kyqiw")
 velocity_component = NodePath("VelocityComponent")
 weapon_component = NodePath("WeaponComponent")
 hurt_box_component = NodePath("HurtBoxComponent")
+
+[node name="Indicator" type="Sprite2D" parent="." unique_id=279871437]
+modulate = Color(0.22352941, 1, 0, 0.78431374)
+position = Vector2(0, 30)
+rotation = 0.2617994
+scale = Vector2(0.25, 0.25)
+skew = 1.0471976
+texture = ExtResource("2_megsn")
 
 [node name="HeavyGraphics" type="Sprite2D" parent="." unique_id=600370151]
 visible = false
@@ -75,9 +83,6 @@ shape = SubResource("CircleShape2D_bhhdu")
 
 [node name="HurtBoxComponent" parent="." unique_id=547648606 node_paths=PackedStringArray("health_bar", "armor_bar") instance=ExtResource("3_gntrk")]
 position = Vector2(0, 8)
-collision_layer = 4
-collision_mask = 0
-monitoring = false
 own_name = "Player"
 health_point = 150
 armor = 5
@@ -93,7 +98,7 @@ entity = NodePath("..")
 
 [node name="VelocityComponent" parent="." unique_id=1399239819 node_paths=PackedStringArray("entity") instance=ExtResource("5_nn08x")]
 entity = NodePath("..")
-move_speed = 100.0
+move_speed = 150.0
 
 [node name="HealthBar" type="ProgressBar" parent="." unique_id=1389060004]
 top_level = true

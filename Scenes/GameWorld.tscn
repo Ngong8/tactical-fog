@@ -6,14 +6,29 @@
 [ext_resource type="Script" uid="uid://c3866hu3tryly" path="res://Scripts/MusicComponent.gd" id="3_tnnpc"]
 [ext_resource type="AudioStream" uid="uid://y46t6f2waswn" path="res://Assets/Music/Normal Battle.ogg" id="3_xtikl"]
 [ext_resource type="PackedScene" uid="uid://c4j1adx5n1t7q" path="res://Scenes/TestMusicArea.tscn" id="4_4sjua"]
+[ext_resource type="PackedScene" uid="uid://bftpkyv2xfwgu" path="res://Scenes/PlantDecoration.tscn" id="4_ff2gi"]
 [ext_resource type="AudioStream" uid="uid://dj0ceep7uo2wr" path="res://Assets/Music/Dialogue.ogg" id="4_k07wl"]
+[ext_resource type="PackedScene" uid="uid://g25dp2d7wwsh" path="res://Scenes/StoneCover.tscn" id="5_fpis8"]
 [ext_resource type="AudioStream" uid="uid://c5emoenc5msx7" path="res://Assets/Music/Tactical Victory.ogg" id="5_kycso"]
+[ext_resource type="PackedScene" uid="uid://c2kbmptd8fr5m" path="res://Scenes/PlantCover.tscn" id="5_n0d5i"]
 [ext_resource type="AudioStream" uid="uid://8i33i2l47b8v" path="res://Assets/Music/Main Menu.ogg" id="6_4sjua"]
 [ext_resource type="Script" uid="uid://cbrgkhelyvxqt" path="res://Scripts/WaveSpawner.gd" id="6_n0d5i"]
 [ext_resource type="AudioStream" uid="uid://bu25b2ygcc82s" path="res://Assets/Music/Boss Battle.ogg" id="7_k07wl"]
+[ext_resource type="Resource" uid="uid://yjengpdcs7io" path="res://Assets/Waves/Wave1.tres" id="9_jh678"]
+[ext_resource type="Resource" uid="uid://ttpqxi4cdcvc" path="res://Assets/Waves/Wave2.tres" id="9_vg07e"]
 [ext_resource type="AudioStream" uid="uid://dx18hexyugd5m" path="res://Assets/Music/Loss.ogg" id="10_w0qho"]
 [ext_resource type="Theme" uid="uid://jp1dpvh0j8ag" path="res://Assets/UIs/GeneralUITheme.theme" id="13_clku2"]
 [ext_resource type="Script" uid="uid://cy7700vcutnqr" path="res://Scenes/GameWorldLayer.gd" id="13_oavat"]
+[ext_resource type="PackedScene" uid="uid://cebp1y6gjrxtp" path="res://Scenes/ChoicePnl.tscn" id="16_30f34"]
+[ext_resource type="Texture2D" uid="uid://i2fkfonsf5ce" path="res://Assets/Images/slow_down_effect.svg" id="16_cllky"]
+[ext_resource type="Texture2D" uid="uid://vdmqcck76l4u" path="res://Assets/Images/Autogun.svg" id="17_ytq2i"]
+[ext_resource type="Texture2D" uid="uid://cxuf78pogssyq" path="res://Assets/Images/Scattergun.svg" id="18_0alvi"]
+[ext_resource type="Texture2D" uid="uid://cbwobawo407o4" path="res://Assets/Images/Piercinggun.svg" id="19_gyj8w"]
+[ext_resource type="Texture2D" uid="uid://dg2acmkvh8lq0" path="res://Assets/Images/selected_icon.svg" id="20_gyj8w"]
+[ext_resource type="Texture2D" uid="uid://c2h3x0jhs7msg" path="res://Assets/Images/switch_weapon_icon.svg" id="20_vkc4h"]
+[ext_resource type="Texture2D" uid="uid://b38r8e61hk661" path="res://Assets/Images/movement_icon.svg" id="21_m5hn3"]
+[ext_resource type="Texture2D" uid="uid://duwnygq5ntwk0" path="res://Assets/Images/sprinting_icon.svg" id="22_e25jp"]
+[ext_resource type="Texture2D" uid="uid://bklss8w4u676w" path="res://Assets/Images/slow_down_icon.svg" id="22_k0w3b"]
 
 [sub_resource type="NavigationPolygon" id="NavigationPolygon_ui0sf"]
 
@@ -109,6 +124,15 @@ terrain_set_0/terrain_0/name = "Terrain 1"
 terrain_set_0/terrain_0/color = Color(5.198121e-06, 0.72339594, 0.867747, 1)
 navigation_layer_0/layers = 0
 sources/1 = SubResource("TileSetAtlasSource_clku2")
+
+[sub_resource type="TileSetScenesCollectionSource" id="TileSetScenesCollectionSource_gyj8w"]
+scenes/1/scene = ExtResource("5_n0d5i")
+scenes/1/display_placeholder = true
+scenes/2/scene = ExtResource("4_ff2gi")
+scenes/3/scene = ExtResource("5_fpis8")
+
+[sub_resource type="TileSet" id="TileSet_ff2gi"]
+sources/0 = SubResource("TileSetScenesCollectionSource_gyj8w")
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_hfae5"]
 size = Vector2(400, 2000)
@@ -299,6 +323,12 @@ tile_set = SubResource("TileSet_oavat")
 navigation_enabled = false
 
 [node name="Entities" type="Node2D" parent="NavigationRegion2D" unique_id=291801320]
+y_sort_enabled = true
+
+[node name="Props" type="TileMapLayer" parent="NavigationRegion2D/Entities" unique_id=1179924518]
+y_sort_enabled = true
+tile_map_data = PackedByteArray("AAAiAPn/AAAAAAAAAQAoAAsAAAAAAAAAAQATAPj/AAAAAAAAAQARAPH/AAAAAAAAAQAOAOz/AAAAAAAAAQARAA4AAAAAAAAAAQAVAOX/AAAAAAAAAQAbAOj/AAAAAAAAAQAqAPL/AAAAAAAAAQA2AOP/AAAAAAAAAQAQABYAAAAAAAAAAQAHABQAAAAAAAAAAQALAP3/AAAAAAAAAQANAAkAAAAAAAAAAQAHAPH/AAAAAAAAAQAGAOL/AAAAAAAAAQAiABIAAAAAAAAAAQAwAAAAAAAAAAAAAQA8AA4AAAAAAAAAAQAhAPT/AAAAAAAAAgAhAOv/AAAAAAAAAgAdAO//AAAAAAAAAgAXAO//AAAAAAAAAgAVAOv/AAAAAAAAAgAbAPX/AAAAAAAAAgAmAPD/AAAAAAAAAgAoAOj/AAAAAAAAAgAkAOb/AAAAAAAAAgAkAOH/AAAAAAAAAgAcANz/AAAAAAAAAgAnANz/AAAAAAAAAgAqAOD/AAAAAAAAAgAfAN7/AAAAAAAAAgAXAN3/AAAAAAAAAgAWAOD/AAAAAAAAAgAMAOL/AAAAAAAAAgAPAOr/AAAAAAAAAgAbAN//AAAAAAAAAgAQAOb/AAAAAAAAAgAJAOv/AAAAAAAAAgANAPL/AAAAAAAAAgAFAOr/AAAAAAAAAgAIAOb/AAAAAAAAAgAKAPj/AAAAAAAAAgAEAPf/AAAAAAAAAgAGAPv/AAAAAAAAAgARAPr/AAAAAAAAAgATAP7/AAAAAAAAAgAYAPr/AAAAAAAAAgAbAAEAAAAAAAAAAgAWAAYAAAAAAAAAAgAZABEAAAAAAAAAAgAVAA0AAAAAAAAAAgAhAAkAAAAAAAAAAgAgAAMAAAAAAAAAAgAbAAoAAAAAAAAAAgAnAAAAAAAAAAAAAgApAAQAAAAAAAAAAgArAPr/AAAAAAAAAgAlAPv/AAAAAAAAAgAeAP3/AAAAAAAAAgAfAPj/AAAAAAAAAgAoAPf/AAAAAAAAAgAsAOj/AAAAAAAAAgAvAO7/AAAAAAAAAgAyAPT/AAAAAAAAAgA2AP//AAAAAAAAAgA9AOX/AAAAAAAAAgA9AOn/AAAAAAAAAgBAAO3/AAAAAAAAAgBEAOf/AAAAAAAAAgA9AOH/AAAAAAAAAgA4AN3/AAAAAAAAAgA7AN3/AAAAAAAAAgA1ANj/AAAAAAAAAgApANb/AAAAAAAAAgAsANv/AAAAAAAAAgAaANP/AAAAAAAAAgATANn/AAAAAAAAAgAQANz/AAAAAAAAAgANABoAAAAAAAAAAgARACEAAAAAAAAAAgAYABgAAAAAAAAAAgAUABkAAAAAAAAAAgAcAB0AAAAAAAAAAgAhABgAAAAAAAAAAgAkAB4AAAAAAAAAAgAtAAwAAAAAAAAAAgAtABUAAAAAAAAAAgAoABYAAAAAAAAAAgAtABwAAAAAAAAAAgA3AAwAAAAAAAAAAgBBAA0AAAAAAAAAAgA9AAAAAAAAAAAAAgA/APv/AAAAAAAAAgBMAAYAAAAAAAAAAgBOAAwAAAAAAAAAAgBIAPn/AAAAAAAAAgD//+z/AAAAAAAAAwA=")
+tile_set = SubResource("TileSet_ff2gi")
 
 [node name="Player" parent="NavigationRegion2D/Entities" unique_id=122261603 instance=ExtResource("1_q75nt")]
 
@@ -352,6 +382,8 @@ shape = SubResource("RectangleShape2D_clku2")
 
 [node name="WaveSpawner" type="Node2D" parent="." unique_id=576361554]
 script = ExtResource("6_n0d5i")
+wave_1_properties = ExtResource("9_jh678")
+wave_2_properties = ExtResource("9_vg07e")
 
 [node name="MusicComponent" type="Node" parent="." unique_id=2110723698]
 script = ExtResource("3_tnnpc")
@@ -418,13 +450,184 @@ size_flags_horizontal = 6
 size_flags_vertical = 4
 text = "Start Game"
 
+[node name="OptionsBtn" type="Button" parent="CanvasLayer/MainMenu/GridContainer" unique_id=1603905670]
+custom_minimum_size = Vector2(400, 80)
+layout_mode = 2
+size_flags_horizontal = 6
+text = "Options"
+
 [node name="CreditsBtn" type="Button" parent="CanvasLayer/MainMenu/GridContainer" unique_id=2000553935]
 custom_minimum_size = Vector2(400, 80)
 layout_mode = 2
 size_flags_horizontal = 6
 text = "Credits"
 
+[node name="QuitBtn" type="Button" parent="CanvasLayer/MainMenu/GridContainer" unique_id=94238456]
+custom_minimum_size = Vector2(400, 80)
+layout_mode = 2
+size_flags_horizontal = 6
+text = "Quit"
+
+[node name="Options" type="Control" parent="CanvasLayer" unique_id=1861239712]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme = ExtResource("13_clku2")
+
+[node name="OptionsPnl" type="Panel" parent="CanvasLayer/Options" unique_id=1277539780]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -300.0
+offset_top = -300.0
+offset_right = 300.0
+offset_bottom = 300.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="TabContainer" type="TabContainer" parent="CanvasLayer/Options/OptionsPnl" unique_id=1137574463]
+custom_minimum_size = Vector2(580, 480)
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -290.0
+offset_top = 10.0
+offset_right = 290.0
+offset_bottom = 490.0
+grow_horizontal = 2
+tab_alignment = 1
+current_tab = 0
+
+[node name="Controls" type="TabBar" parent="CanvasLayer/Options/OptionsPnl/TabContainer" unique_id=534930491]
+layout_mode = 2
+metadata/_tab_index = 0
+
+[node name="Hotkeys" type="Control" parent="CanvasLayer/Options/OptionsPnl/TabContainer/Controls" unique_id=1688751908]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Lbl" type="Label" parent="CanvasLayer/Options/OptionsPnl/TabContainer/Controls/Hotkeys" unique_id=1984807673]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -140.0
+offset_top = 20.0
+offset_right = 140.0
+offset_bottom = 60.0
+grow_horizontal = 2
+theme_override_font_sizes/font_size = 28
+text = "Hotkeys:"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="GridContainer" type="GridContainer" parent="CanvasLayer/Options/OptionsPnl/TabContainer/Controls/Hotkeys" unique_id=896912505]
+custom_minimum_size = Vector2(560, 360)
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -280.0
+offset_top = -360.0
+offset_right = 280.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_constants/h_separation = 32
+columns = 4
+
+[node name="TabIcon" type="TextureRect" parent="CanvasLayer/Options/OptionsPnl/TabContainer/Controls/Hotkeys/GridContainer" unique_id=1829917969]
+custom_minimum_size = Vector2(80, 80)
+layout_mode = 2
+texture = ExtResource("20_vkc4h")
+expand_mode = 2
+stretch_mode = 5
+
+[node name="TabLbl" type="Label" parent="CanvasLayer/Options/OptionsPnl/TabContainer/Controls/Hotkeys/GridContainer" unique_id=746658027]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 20
+text = "Switch weapon"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="WASDIcon" type="TextureRect" parent="CanvasLayer/Options/OptionsPnl/TabContainer/Controls/Hotkeys/GridContainer" unique_id=2077325126]
+custom_minimum_size = Vector2(80, 80)
+layout_mode = 2
+texture = ExtResource("21_m5hn3")
+expand_mode = 2
+stretch_mode = 5
+
+[node name="WASDLbl" type="Label" parent="CanvasLayer/Options/OptionsPnl/TabContainer/Controls/Hotkeys/GridContainer" unique_id=697279715]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 20
+text = "Movement"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="SpacebarIcon" type="TextureRect" parent="CanvasLayer/Options/OptionsPnl/TabContainer/Controls/Hotkeys/GridContainer" unique_id=648295713]
+custom_minimum_size = Vector2(80, 80)
+layout_mode = 2
+size_flags_horizontal = 0
+texture = ExtResource("22_k0w3b")
+expand_mode = 2
+stretch_mode = 5
+
+[node name="SpacebarLbl" type="Label" parent="CanvasLayer/Options/OptionsPnl/TabContainer/Controls/Hotkeys/GridContainer" unique_id=786855743]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 20
+text = "Toggle slow down"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="ShiftIcon" type="TextureRect" parent="CanvasLayer/Options/OptionsPnl/TabContainer/Controls/Hotkeys/GridContainer" unique_id=928552788]
+custom_minimum_size = Vector2(80, 80)
+layout_mode = 2
+texture = ExtResource("22_e25jp")
+expand_mode = 2
+stretch_mode = 5
+
+[node name="ShiftLbl" type="Label" parent="CanvasLayer/Options/OptionsPnl/TabContainer/Controls/Hotkeys/GridContainer" unique_id=679952630]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 20
+text = "Sprint (Hold)"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="CloseMenuBtn" type="Button" parent="CanvasLayer/Options/OptionsPnl" unique_id=723783086]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -200.0
+offset_top = -90.0
+offset_right = 200.0
+offset_bottom = -30.0
+grow_horizontal = 2
+grow_vertical = 0
+text = "Close"
+
 [node name="Credits" type="Control" parent="CanvasLayer" unique_id=429997318]
+visible = false
 layout_mode = 3
 anchors_preset = 8
 anchor_left = 0.5
@@ -483,7 +686,7 @@ visible = false
 layout_mode = 2
 metadata/_tab_index = 1
 
-[node name="CloseCreditsBtn" type="Button" parent="CanvasLayer/Credits/CreditsPnl" unique_id=575637077]
+[node name="CloseMenuBtn" type="Button" parent="CanvasLayer/Credits/CreditsPnl" unique_id=575637077]
 layout_mode = 1
 anchors_preset = 7
 anchor_left = 0.5
@@ -499,6 +702,7 @@ grow_vertical = 0
 text = "Close"
 
 [node name="PauseMenu" type="Control" parent="CanvasLayer" unique_id=1828502900]
+visible = false
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -551,6 +755,189 @@ custom_minimum_size = Vector2(400, 80)
 layout_mode = 2
 size_flags_horizontal = 6
 text = "Exit to Main Menu"
+
+[node name="QuitBtn" type="Button" parent="CanvasLayer/PauseMenu/GridContainer" unique_id=308219127]
+custom_minimum_size = Vector2(400, 80)
+layout_mode = 2
+size_flags_horizontal = 6
+text = "Exit to Desktop"
+
+[node name="HUD" type="Control" parent="CanvasLayer" unique_id=752708549]
+process_mode = 1
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme = ExtResource("13_clku2")
+
+[node name="Weaponry" type="Control" parent="CanvasLayer/HUD" unique_id=86375892]
+texture_filter = 1
+anchors_preset = 0
+offset_right = 500.0
+offset_bottom = 300.0
+
+[node name="GridContainer" type="GridContainer" parent="CanvasLayer/HUD/Weaponry" unique_id=805506433]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_bottom = 8.0
+grow_horizontal = 2
+grow_vertical = 2
+columns = 2
+
+[node name="AutogunIcon" type="TextureRect" parent="CanvasLayer/HUD/Weaponry/GridContainer" unique_id=2147136273]
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 2
+texture = ExtResource("17_ytq2i")
+expand_mode = 3
+stretch_mode = 5
+
+[node name="AutogunInfoLbl" type="Label" parent="CanvasLayer/HUD/Weaponry/GridContainer" unique_id=651642711]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Auto-gun
+Fire rate: 0.25s     Damage: 6
+Spread: 1.0"
+
+[node name="ScattergunIcon" type="TextureRect" parent="CanvasLayer/HUD/Weaponry/GridContainer" unique_id=2107510573]
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 2
+texture = ExtResource("18_0alvi")
+expand_mode = 3
+stretch_mode = 5
+
+[node name="ScattergunInfoLbl" type="Label" parent="CanvasLayer/HUD/Weaponry/GridContainer" unique_id=722314264]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Scatter gun
+Fire rate: 0.75s     Damage: 5
+Spread: 5.0"
+
+[node name="PiercinggunIcon" type="TextureRect" parent="CanvasLayer/HUD/Weaponry/GridContainer" unique_id=107455194]
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 2
+texture = ExtResource("19_gyj8w")
+expand_mode = 3
+stretch_mode = 5
+
+[node name="PiercinggunInfoLbl" type="Label" parent="CanvasLayer/HUD/Weaponry/GridContainer" unique_id=435853507]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Piercing gun
+Fire rate: 1.25s     Damage: 15
+Spread: 0.5"
+
+[node name="SelectedWeaponIcon" type="TextureRect" parent="CanvasLayer/HUD/Weaponry" unique_id=1559133155]
+layout_mode = 0
+offset_right = 100.0
+offset_bottom = 100.0
+texture = ExtResource("20_gyj8w")
+expand_mode = 3
+stretch_mode = 5
+
+[node name="SlowDownEffect" type="TextureRect" parent="CanvasLayer/HUD" unique_id=864478499]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+mouse_filter = 2
+texture = ExtResource("16_cllky")
+
+[node name="Label" type="Label" parent="CanvasLayer/HUD/SlowDownEffect" unique_id=1991766253]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -200.0
+offset_right = 200.0
+offset_bottom = 80.0
+grow_horizontal = 2
+theme_override_constants/outline_size = 2
+theme_override_font_sizes/font_size = 40
+text = "Tactical Mode"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="UpgradeScreen" type="Control" parent="CanvasLayer" unique_id=1061294602]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme = ExtResource("13_clku2")
+
+[node name="UpgradeTitle" type="Label" parent="CanvasLayer/UpgradeScreen" unique_id=1276247872]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -300.0
+offset_right = 300.0
+offset_bottom = 80.0
+grow_horizontal = 2
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 48
+text = "Choose your upgrades..."
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="GridContainer" type="GridContainer" parent="CanvasLayer/UpgradeScreen" unique_id=702869098]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+columns = 3
+
+[node name="ChoicePnl1" parent="CanvasLayer/UpgradeScreen/GridContainer" unique_id=1541727684 node_paths=PackedStringArray("choice_list_grid", "proceed_btn") instance=ExtResource("16_30f34")]
+layout_mode = 2
+choice_list_grid = NodePath("..")
+proceed_btn = NodePath("../../ProceedBtn")
+
+[node name="ChoicePnl2" parent="CanvasLayer/UpgradeScreen/GridContainer" unique_id=21750749 node_paths=PackedStringArray("choice_list_grid", "proceed_btn") instance=ExtResource("16_30f34")]
+layout_mode = 2
+choice_list_grid = NodePath("..")
+proceed_btn = NodePath("../../ProceedBtn")
+
+[node name="ChoicePnl3" parent="CanvasLayer/UpgradeScreen/GridContainer" unique_id=812601912 node_paths=PackedStringArray("choice_list_grid", "proceed_btn") instance=ExtResource("16_30f34")]
+layout_mode = 2
+choice_list_grid = NodePath("..")
+proceed_btn = NodePath("../../ProceedBtn")
+
+[node name="ProceedBtn" type="Button" parent="CanvasLayer/UpgradeScreen" unique_id=743394482]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -320.0
+offset_top = -100.0
+offset_right = -80.0
+offset_bottom = -40.0
+grow_horizontal = 0
+grow_vertical = 0
+text = "Proceed!"
+
+[node name="MainMenuBtn" type="Button" parent="CanvasLayer/UpgradeScreen" unique_id=1273505040]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 80.0
+offset_top = -100.0
+offset_right = 680.0
+offset_bottom = -40.0
+grow_vertical = 0
+size_flags_horizontal = 6
+text = "Abandon run and exit to main menu"
 
 [node name="ResultScreen" type="Control" parent="CanvasLayer" unique_id=960862491]
 layout_mode = 3
@@ -611,29 +998,15 @@ grow_vertical = 0
 size_flags_horizontal = 6
 text = "Exit to Main Menu"
 
-[node name="HUD" type="Control" parent="CanvasLayer" unique_id=752708549]
-process_mode = 1
-layout_mode = 3
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-mouse_filter = 2
-
-[node name="Hotkeys" type="Control" parent="CanvasLayer/HUD" unique_id=1688751908]
-layout_mode = 1
-anchors_preset = 1
-anchor_left = 1.0
-anchor_right = 1.0
-offset_left = -400.0
-offset_bottom = 200.0
-grow_horizontal = 0
-mouse_filter = 2
-
 [connection signal="pressed" from="CanvasLayer/MainMenu/GridContainer/StartBtn" to="CanvasLayer" method="_on_StartBtn_pressed"]
+[connection signal="pressed" from="CanvasLayer/MainMenu/GridContainer/OptionsBtn" to="CanvasLayer" method="_on_OptionsBtn_pressed"]
 [connection signal="pressed" from="CanvasLayer/MainMenu/GridContainer/CreditsBtn" to="CanvasLayer" method="_on_CreditsBtn_pressed"]
-[connection signal="pressed" from="CanvasLayer/Credits/CreditsPnl/CloseCreditsBtn" to="CanvasLayer" method="_on_CloseCreditsBtn_pressed"]
+[connection signal="pressed" from="CanvasLayer/MainMenu/GridContainer/QuitBtn" to="CanvasLayer" method="_on_QuitBtn_pressed"]
+[connection signal="pressed" from="CanvasLayer/Options/OptionsPnl/CloseMenuBtn" to="CanvasLayer" method="_on_CloseMenuBtn_pressed"]
+[connection signal="pressed" from="CanvasLayer/Credits/CreditsPnl/CloseMenuBtn" to="CanvasLayer" method="_on_CloseMenuBtn_pressed"]
 [connection signal="pressed" from="CanvasLayer/PauseMenu/GridContainer/ResumeBtn" to="CanvasLayer" method="_on_ResumeBtn_pressed"]
 [connection signal="pressed" from="CanvasLayer/PauseMenu/GridContainer/MainMenuBtn" to="CanvasLayer" method="_on_MainMenuBtn_pressed"]
+[connection signal="pressed" from="CanvasLayer/PauseMenu/GridContainer/QuitBtn" to="CanvasLayer" method="_on_QuitBtn_pressed"]
+[connection signal="pressed" from="CanvasLayer/UpgradeScreen/ProceedBtn" to="CanvasLayer" method="_on_ProceedBtn_pressed"]
+[connection signal="pressed" from="CanvasLayer/UpgradeScreen/MainMenuBtn" to="CanvasLayer" method="_on_MainMenuBtn_pressed"]
 [connection signal="pressed" from="CanvasLayer/ResultScreen/MainMenuBtn" to="CanvasLayer" method="_on_MainMenuBtn_pressed"]

@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="WaveChoice" format=3 uid="uid://cwf2ssnrn3xpt"]
+
+[ext_resource type="Script" uid="uid://dkjljvs88cj6n" path="res://Scripts/WaveChoice.gd" id="1_77f2g"]
+
+[resource]
+script = ExtResource("1_77f2g")
+description = "There will be a new type of enemy unit(s) ahead, be aware!"
+units = {
+"Heavy": 2,
+"Normal": 2,
+"Specialist": 0
+}
+metadata/_custom_type_script = "uid://dkjljvs88cj6n"

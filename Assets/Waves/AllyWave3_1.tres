@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="WaveChoice" format=3 uid="uid://xkyumgk2yrcw"]
+
+[ext_resource type="Script" uid="uid://dkjljvs88cj6n" path="res://Scripts/WaveChoice.gd" id="1_jfsr6"]
+
+[resource]
+script = ExtResource("1_jfsr6")
+description = "Auto-gun spread decreased by 0.3 degree(s)
+Scatter gun spread tighter by 0.35 degree(s) and firing delay decreased by 0.02s
+Rescue 3 normal units and 1 heavy unit, they are glad to side with you, commander."
+auto_spread = 0.3
+scatter_spread = 0.35
+scatter_fire_rate = 0.02
+normal_units = 3
+heavy_units = 1
+metadata/_custom_type_script = "uid://dkjljvs88cj6n"

@@ -2,7 +2,7 @@ extends Node2D
 class_name WeaponComponent
 
 ##A enum type for acquired weapons in an unit's inventory, including the player controlled character.
-enum WEAPONS { AUTOGUN, SCATTERGUN, PIERCINGGUN }
+enum WEAPONS { AUTOGUN, SCATTERGUN, PIERCINGGUN, NONE }
 
 ##This array stores [code]WEAPONS[/code] enum type. The dictionary always obtained up to three weapons at maximum no matter how the game gives new weapon and weapon upgrades for player. Only player character use this array variable.
 @export var acquired_weapons : Array[WEAPONS] = [WEAPONS.AUTOGUN]
@@ -12,9 +12,6 @@ enum WEAPONS { AUTOGUN, SCATTERGUN, PIERCINGGUN }
 @onready var autogun: Sprite2D = $Graphics/Autogun
 @onready var scattergun: Sprite2D = $Graphics/Scattergun
 @onready var piercinggun: Sprite2D = $Graphics/Piercinggun
-@onready var autogun_muzzle: Sprite2D = $Graphics/Autogun/Muzzle5
-@onready var scattergun_muzzle: Sprite2D = $Graphics/Scattergun/Muzzle2
-@onready var piercinggun_muzzle: Sprite2D = $Graphics/Piercinggun/Muzzle1
 
 @onready var auto_gun_sfx: AudioStreamPlayer2D = $AutoGunSFX
 @onready var scatter_gun_sfx: AudioStreamPlayer2D = $ScatterGunSFX
@@ -34,11 +31,12 @@ var avoid_team : String = ""
 var unit_fire_rate : Array[float]
 var unit_spread : Array[float]
 var unit_damage : Array[int]
-var played_sfx : int = 0
 
 func _update_properties(use_default : bool = false) -> void:
 	#if use_default:
 		#Globals._reset_to_default_properties()
+
+	await get_tree().create_timer(0.1).timeout
 
 	match team_type:
 		"Player":
@@ -47,6 +45,9 @@ func _update_properties(use_default : bool = false) -> void:
 			unit_fire_rate = Globals.player_current_fire_rate_properties
 			unit_spread = Globals.player_current_spread_properties
 			unit_damage = Globals.player_current_damage_properties
+			print_debug(unit_fire_rate)
+			print_debug(unit_spread)
+			print_debug(unit_damage)
 		"Ally":
 			avoid_team = "Player"
 			unit_fire_rate = Globals.ally_current_fire_rate_properties
@@ -61,9 +62,10 @@ func _update_properties(use_default : bool = false) -> void:
 
 func _reset_weaponry() -> void:
 	acquired_weapons = [WEAPONS.AUTOGUN]
+	#TODO: Need to add the given rewards from WaveSpawner for player's weaponry...
 	#region for player weaponry testing only
-	acquired_weapons.push_back(WEAPONS.SCATTERGUN)
-	acquired_weapons.push_back(WEAPONS.PIERCINGGUN)
+	_acquire_weapon(WEAPONS.SCATTERGUN)
+	_acquire_weapon(WEAPONS.PIERCINGGUN)
 	#endregion
 	#_update_properties(true)
 	return
@@ -102,78 +104,111 @@ func _switch_weapon(use_override : bool = false, wpn_idx : WEAPONS = WEAPONS.AUT
 			piercinggun.hide()
 	return
 
+func _get_available_projectile() -> Projectiles:
+	var proj : Projectiles = get_tree().get_first_node_in_group("Availables")
+
+	if proj.is_available:
+		return proj
+	return null
+
+func _spawning_object_pooling(use_object_pool : bool = false) -> void:
+	var spread : float = 0.0
+	var proj_inst : Projectiles
+
+	match current_weapon:
+		WEAPONS.AUTOGUN:
+			auto_gun_sfx.play()
+			spread += randf_range(-unit_spread[0],unit_spread[0])
+
+			if use_object_pool:
+				proj_inst = _get_available_projectile()
+				proj_inst.global_transform = global_transform
+				proj_inst.global_rotation_degrees += spread
+				proj_inst._activate_projectile()
+			else:
+				proj_inst = PROJECTILE.instantiate()
+				proj_inst.name = "Projectile_" + str(proj_inst.get_instance_id())
+				proj_inst.global_transform = global_transform
+				proj_inst.global_rotation_degrees += spread
+				get_tree().root.get_node_or_null("GameWorld/NavigationRegion2D/Entities").add_child(proj_inst)
+
+			proj_inst._projectile_type(proj_inst.TYPE.BULLET)
+			proj_inst.distance_to_despawn = 1500
+			proj_inst.velocity_component.move_speed = 800
+			proj_inst.bullet_hit_box_component.avoid_target_name = avoid_team
+			proj_inst.bullet_hit_box_component.damage = unit_damage[0]
+			proj_inst.bullet_hit_box_component._update_stats()
+		WEAPONS.SCATTERGUN:
+			scatter_gun_sfx.play()
+
+			for i in range(5):
+				spread += randf_range(-unit_spread[1],unit_spread[1])
+
+				if use_object_pool:
+					proj_inst = _get_available_projectile()
+					proj_inst.global_transform = global_transform
+					proj_inst.global_rotation_degrees += spread
+					proj_inst._activate_projectile()
+				else:
+					proj_inst = PROJECTILE.instantiate()
+					proj_inst.name = "Projectile_" + str(proj_inst.get_instance_id())
+					proj_inst.global_transform = global_transform
+					proj_inst.global_rotation_degrees += spread
+					get_tree().root.get_node_or_null("GameWorld/NavigationRegion2D/Entities").add_child(proj_inst)
+
+				proj_inst._projectile_type(proj_inst.TYPE.BULLET)
+				proj_inst.distance_to_despawn = 1250
+				proj_inst.velocity_component.move_speed = 950
+				proj_inst.bullet_hit_box_component.avoid_target_name = avoid_team
+				proj_inst.bullet_hit_box_component.damage = unit_damage[1]
+				proj_inst.bullet_hit_box_component._update_stats()
+				await get_tree().create_timer(0.005).timeout
+		WEAPONS.PIERCINGGUN: #Piercing gun now shoots a connecting electric bolt instead of conventional bullet.
+			piercing_gun_sfx.play()
+
+			spread += randf_range(-unit_spread[2],unit_spread[2])
+
+			if use_object_pool:
+				proj_inst = _get_available_projectile()
+				proj_inst.global_transform = global_transform
+				proj_inst.global_rotation_degrees += spread
+				proj_inst._activate_projectile()
+			else:
+				proj_inst = PROJECTILE.instantiate()
+				proj_inst.name = "Projectile_" + str(proj_inst.get_instance_id())
+				proj_inst.global_transform = global_transform
+				proj_inst.global_rotation_degrees += spread
+				get_tree().root.get_node_or_null("GameWorld/NavigationRegion2D/Entities").add_child(proj_inst)
+
+			proj_inst._projectile_type(proj_inst.TYPE.ELECTRIC)
+			proj_inst.distance_to_despawn = 100
+			proj_inst.velocity_component.move_speed = 10
+			proj_inst.electric_hit_box_component.avoid_target_name = avoid_team
+			proj_inst.electric_hit_box_component.damage = unit_damage[2]
+			proj_inst.electric_hit_box_component._update_stats()
+
+	return
+
 func _shoot_thing() -> void:
 	can_fire = false
 	if anim_player.is_playing():
 		anim_player.stop()
 	anim_player.play("Shooting")
-	var spread : float = 0.0
-	
-	var sfx : Array[Node] = get_tree().get_nodes_in_group("SFXs")
-	for s in sfx:
-		if s is AudioStreamPlayer2D:
-			if s.is_playing():
-				played_sfx += 1
-			if played_sfx > 50:
-				played_sfx = 0
-				break
 
-	match current_weapon:
-		WEAPONS.AUTOGUN:
-			if played_sfx < 45:
-				auto_gun_sfx.play()
-
-			spread += randf_range(-unit_spread[0],unit_spread[0])
-			var proj_inst : Projectiles = PROJECTILE.instantiate()
-			get_tree().root.get_node_or_null("GameWorld/NavigationRegion2D/Entities").add_child(proj_inst)
-			proj_inst.global_transform = global_transform
-			proj_inst.global_rotation_degrees += spread
-			proj_inst.distance_to_despawn = 1500
-			proj_inst.velocity_component.move_speed = 800
-			proj_inst.hit_box_component.avoid_target_name = avoid_team
-			proj_inst.hit_box_component.damage = unit_damage[0]
-			proj_inst.hit_box_component.can_pierce = false
-			proj_inst.hit_box_component._update_stats()
-		WEAPONS.SCATTERGUN:
-			if played_sfx < 45:
-				scatter_gun_sfx.play()
-
-			for i in range(8):
-				spread += randf_range(-unit_spread[1],unit_spread[1])
-				var proj_inst : Projectiles = PROJECTILE.instantiate()
-				get_tree().root.get_node_or_null("GameWorld/NavigationRegion2D/Entities").add_child(proj_inst)
-				proj_inst.global_transform = global_transform
-				proj_inst.global_rotation_degrees += spread
-				proj_inst.distance_to_despawn = 1250
-				proj_inst.velocity_component.move_speed = 950
-				proj_inst.hit_box_component.avoid_target_name = avoid_team
-				proj_inst.hit_box_component.damage = unit_damage[1]
-				proj_inst.hit_box_component.can_pierce = false
-				proj_inst.hit_box_component._update_stats()
-		WEAPONS.PIERCINGGUN:
-			if played_sfx < 45:
-				piercing_gun_sfx.play()
-
-			spread += randf_range(-unit_spread[2],unit_spread[2])
-			var proj_inst : Projectiles = PROJECTILE.instantiate()
-			get_tree().root.get_node_or_null("GameWorld/NavigationRegion2D/Entities").add_child(proj_inst)
-			proj_inst.global_transform = global_transform
-			proj_inst.global_rotation_degrees += spread
-			proj_inst.distance_to_despawn = 2000
-			proj_inst.velocity_component.move_speed = 1250
-			proj_inst.hit_box_component.avoid_target_name = avoid_team
-			proj_inst.hit_box_component.damage = unit_damage[2]
-			proj_inst.hit_box_component.can_pierce = true
-			proj_inst.hit_box_component._update_stats()
+	var availables : int = get_tree().get_node_count_in_group("Availables")
+	if availables > 1000:
+		_spawning_object_pooling(true)
+	else:
+		_spawning_object_pooling()
 
 	var shoot_delay : float = unit_fire_rate[current_weapon]
 	delay_timer.start(shoot_delay)
 	return
 
 func _ready() -> void:
-	autogun_muzzle.hide()
-	scattergun_muzzle.hide()
-	piercinggun_muzzle.hide()
+	#autogun_muzzle.hide()
+	#scattergun_muzzle.hide()
+	#piercinggun_muzzle.hide()
 	_reset_weaponry()
 	_switch_weapon(true, current_weapon)
 	#anim_player.play("RESET")
@@ -185,7 +220,7 @@ func _physics_process(_delta: float) -> void:
 	if entity is Player:
 		if entity.is_in_cmd_mode:	return
 
-		if Input.is_action_just_pressed("toggle_weapon") and delay_timer.is_stopped():
+		if Input.is_action_just_pressed("toggle_weapon") and delay_timer.is_stopped() and acquired_weapons.size() > 1:
 			_switch_weapon()
 
 		if Input.is_action_pressed("fire_weapon") and can_fire:
@@ -208,10 +243,16 @@ func _physics_process(_delta: float) -> void:
 		autogun.set_flip_v(true)
 		scattergun.set_flip_v(true)
 		piercinggun.set_flip_v(true)
+		#autogun_muzzle.position.y = 1
+		#scattergun_muzzle.position.y = 0
+		#piercinggun_muzzle.position.y = 3
 	elif weapon_dir >= 0:
 		autogun.set_flip_v(false)
 		scattergun.set_flip_v(false)
 		piercinggun.set_flip_v(false)
+		#autogun_muzzle.position.y = -2
+		#scattergun_muzzle.position.y = -1
+		#piercinggun_muzzle.position.y = -3
 	return
 
 func _acquire_weapon(weapon_type : WEAPONS) -> void:

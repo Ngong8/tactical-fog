@@ -89,17 +89,18 @@ func _heal(value : int) -> void:
 	_update_displays()
 	return
 
-func _damage_health(value : int) -> void:
+func _damage_health(value : int, shred : int = 0) -> void:
 	var current_damage : int = value
 	var dmg_before_armor_reduction : int = current_damage
 	current_damage -= current_armor
+	_shred_armor(shred, dmg_before_armor_reduction)
+
 	if current_damage <= 0:
 		current_damage = 0
 		return
 
 	if current_hp > 0:
 		current_hp -= current_damage
-		_shred_armor(0, dmg_before_armor_reduction)
 		if get_hit_player and not get_hit_player.is_playing():
 			get_hit_player.play()
 

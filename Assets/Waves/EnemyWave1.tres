@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="WaveChoice" format=3 uid="uid://cjrte3hebeodq"]
+
+[ext_resource type="Script" uid="uid://dkjljvs88cj6n" path="res://Scripts/WaveChoice.gd" id="1_6xt7n"]
+
+[resource]
+script = ExtResource("1_6xt7n")
+description = "Wave 1: Spawn some enemies initially."
+units = {
+"Heavy": 0,
+"Normal": 3,
+"Specialist": 0
+}
+normal_units = 3
+metadata/_custom_type_script = "uid://dkjljvs88cj6n"

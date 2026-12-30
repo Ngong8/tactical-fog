@@ -1,0 +1,121 @@
+[gd_scene format=3 uid="uid://g25dp2d7wwsh"]
+
+[ext_resource type="Texture2D" uid="uid://ductd81ydf0c4" path="res://Assets/Images/Kenney Scifi RTS/scifiEnvironment_03.png" id="1_3y383"]
+[ext_resource type="Script" uid="uid://bgaful246ivg2" path="res://Scripts/StoneCover.gd" id="1_ubsxv"]
+[ext_resource type="Texture2D" uid="uid://3n116hr12qyr" path="res://Assets/Images/Kenney Particles Pack/circle_05.png" id="2_2ia6c"]
+[ext_resource type="Texture2D" uid="uid://3sddnnff3gf8" path="res://Assets/Images/Kenney Scifi RTS/scifiEnvironment_04.png" id="3_ubsxv"]
+[ext_resource type="Texture2D" uid="uid://cujd6rjx0l7ny" path="res://Assets/Images/Kenney Scifi RTS/scifiEnvironment_05.png" id="4_3r06t"]
+[ext_resource type="Texture2D" uid="uid://dugkmditsxmd5" path="res://Assets/Images/Kenney Scifi RTS/scifiEnvironment_06.png" id="5_ve13w"]
+[ext_resource type="PackedScene" uid="uid://b1s8lnh784nyp" path="res://Scenes/HurtBoxComponent.tscn" id="9_gy5xf"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_5u5cd"]
+size = Vector2(16, 16)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ubsxv"]
+size = Vector2(30, 30)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_mqg5o"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_3r06t"]
+size = Vector2(34, 34)
+
+[node name="StoneCover" type="StaticBody2D" unique_id=143208955 node_paths=PackedStringArray("hurt_box_component", "small_stone_static_col", "large_stone_static_col", "small_stone_hurt_col", "large_stone_hurt_col") groups=["Cover"]]
+collision_mask = 4
+script = ExtResource("1_ubsxv")
+hurt_box_component = NodePath("HurtBoxComponent")
+small_stone_static_col = NodePath("SmallStoneCol")
+large_stone_static_col = NodePath("LargeStoneCol")
+small_stone_hurt_col = NodePath("HurtBoxComponent/SmallStoneCol")
+large_stone_hurt_col = NodePath("HurtBoxComponent/LargeStoneCol")
+
+[node name="SmallGraphics" type="Node2D" parent="." unique_id=1101230225]
+visible = false
+
+[node name="SmallShadow" type="Sprite2D" parent="SmallGraphics" unique_id=2146930879]
+modulate = Color(0, 0, 0, 0.47058824)
+position = Vector2(0, 10)
+scale = Vector2(0.1, 0.1)
+texture = ExtResource("2_2ia6c")
+
+[node name="SmallStone" type="Sprite2D" parent="SmallGraphics" unique_id=759771997]
+texture = ExtResource("3_ubsxv")
+
+[node name="LargeGraphics" type="Node2D" parent="." unique_id=1930460551]
+visible = false
+scale = Vector2(1.5, 1.5)
+
+[node name="LargeShadow" type="Sprite2D" parent="LargeGraphics" unique_id=1082087865]
+modulate = Color(0, 0, 0, 0.5882353)
+position = Vector2(0, 10)
+scale = Vector2(0.15, 0.15)
+texture = ExtResource("2_2ia6c")
+
+[node name="LargeStone1" type="Sprite2D" parent="LargeGraphics" unique_id=207775860]
+texture = ExtResource("4_3r06t")
+
+[node name="LargeStone2" type="Sprite2D" parent="LargeGraphics" unique_id=192706406]
+texture = ExtResource("5_ve13w")
+
+[node name="DestroyedGraphics" type="Node2D" parent="." unique_id=1957145155]
+
+[node name="SmallShadow1" type="Sprite2D" parent="DestroyedGraphics" unique_id=442148209]
+modulate = Color(0, 0, 0, 0.3137255)
+position = Vector2(-8, 13)
+scale = Vector2(0.08, 0.08)
+texture = ExtResource("2_2ia6c")
+
+[node name="SmallShadow2" type="Sprite2D" parent="DestroyedGraphics" unique_id=2003344076]
+modulate = Color(0, 0, 0, 0.3137255)
+position = Vector2(-2, 3)
+scale = Vector2(0.03, 0.03)
+texture = ExtResource("2_2ia6c")
+
+[node name="SmallShadow3" type="Sprite2D" parent="DestroyedGraphics" unique_id=1426369302]
+modulate = Color(0, 0, 0, 0.3137255)
+position = Vector2(8, 0)
+scale = Vector2(0.05, 0.05)
+texture = ExtResource("2_2ia6c")
+
+[node name="DestroyedStone1" type="Sprite2D" parent="DestroyedGraphics" unique_id=1265979849]
+position = Vector2(-4, 0)
+rotation = -0.08726645
+scale = Vector2(0.6, 0.6)
+texture = ExtResource("1_3y383")
+
+[node name="DestroyedStone2" type="Sprite2D" parent="DestroyedGraphics" unique_id=904234244]
+position = Vector2(-8, 8)
+texture = ExtResource("1_3y383")
+
+[node name="DestroyedStone3" type="Sprite2D" parent="DestroyedGraphics" unique_id=1178193982]
+position = Vector2(8, -4)
+scale = Vector2(0.7, 0.7)
+texture = ExtResource("1_3y383")
+
+[node name="SmallStoneCol" type="CollisionShape2D" parent="." unique_id=139859055]
+visible = false
+position = Vector2(0, 6)
+shape = SubResource("RectangleShape2D_5u5cd")
+debug_color = Color(0, 0.6, 0.69803923, 0.5882353)
+
+[node name="LargeStoneCol" type="CollisionShape2D" parent="." unique_id=748272023]
+visible = false
+position = Vector2(0, 2)
+shape = SubResource("RectangleShape2D_ubsxv")
+debug_color = Color(0, 0.6, 0.69803923, 0.5882353)
+
+[node name="HurtBoxComponent" parent="." unique_id=547648606 instance=ExtResource("9_gy5xf")]
+visible = false
+own_name = "StoneCover"
+health_point = 200
+
+[node name="SmallStoneCol" type="CollisionShape2D" parent="HurtBoxComponent" unique_id=27594775]
+position = Vector2(0, 6)
+shape = SubResource("RectangleShape2D_mqg5o")
+debug_color = Color(1, 0.007843138, 0, 0.39215687)
+
+[node name="LargeStoneCol" type="CollisionShape2D" parent="HurtBoxComponent" unique_id=2088529164]
+position = Vector2(0, 2)
+shape = SubResource("RectangleShape2D_3r06t")
+debug_color = Color(1, 0.007843138, 0, 0.39215687)
+
+[connection signal="zero_health" from="HurtBoxComponent" to="." method="_on_HurtBoxComponent_zero_health"]

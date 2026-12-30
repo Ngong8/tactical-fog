@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="ChoiceList" format=3 uid="uid://yjengpdcs7io"]
+
+[ext_resource type="Script" uid="uid://dkjljvs88cj6n" path="res://Scripts/WaveChoice.gd" id="1_66kt4"]
+[ext_resource type="Script" uid="uid://b3ordqa4nfnac" path="res://Scripts/ChoiceList.gd" id="2_juakq"]
+[ext_resource type="Resource" uid="uid://cjrte3hebeodq" path="res://Assets/Waves/EnemyWave1.tres" id="2_lans2"]
+
+[resource]
+script = ExtResource("2_juakq")
+ally_choices = Array[ExtResource("1_66kt4")]([null])
+enemy_choices = Array[ExtResource("1_66kt4")]([ExtResource("2_lans2")])
+metadata/_custom_type_script = "uid://b3ordqa4nfnac"

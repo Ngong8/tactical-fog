@@ -2,25 +2,29 @@
 
 [sub_resource type="AudioEffectNotchFilter" id="AudioEffectNotchFilter_j3pel"]
 resource_name = "NotchFilter"
-cutoff_hz = 4000.0
+cutoff_hz = 6000.0
 resonance = 0.25
-db = 3
+db = 1
 
 [sub_resource type="AudioEffectNotchFilter" id="AudioEffectNotchFilter_n8wo2"]
 resource_name = "NotchFilter"
-cutoff_hz = 2500.0
+cutoff_hz = 4500.0
 resonance = 0.2
 db = 3
 
 [sub_resource type="AudioEffectNotchFilter" id="AudioEffectNotchFilter_g28q7"]
 resource_name = "NotchFilter"
-cutoff_hz = 7500.0
+cutoff_hz = 6000.0
 resonance = 0.3
 
 [sub_resource type="AudioEffectNotchFilter" id="AudioEffectNotchFilter_5t1r3"]
 resource_name = "NotchFilter"
 cutoff_hz = 2500.0
 resonance = 0.2
+
+[sub_resource type="AudioEffectPitchShift" id="AudioEffectPitchShift_j3pel"]
+resource_name = "PitchShift"
+fft_size = 2
 
 [resource]
 bus/1/name = &"Music"
@@ -43,3 +47,5 @@ bus/2/effect/0/effect = SubResource("AudioEffectNotchFilter_g28q7")
 bus/2/effect/0/enabled = false
 bus/2/effect/1/effect = SubResource("AudioEffectNotchFilter_5t1r3")
 bus/2/effect/1/enabled = false
+bus/2/effect/2/effect = SubResource("AudioEffectPitchShift_j3pel")
+bus/2/effect/2/enabled = false

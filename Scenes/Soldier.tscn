@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://cxbl6peh7y857" path="res://Scripts/Soldier.gd" id="1_uuyjk"]
 [ext_resource type="Texture2D" uid="uid://cdgmwgmjb6grv" path="res://Assets/Images/normal_soldier.svg" id="2_fvs4j"]
+[ext_resource type="Texture2D" uid="uid://3n116hr12qyr" path="res://Assets/Images/Kenney Particles Pack/circle_05.png" id="2_jrkth"]
 [ext_resource type="Texture2D" uid="uid://b3trgidwi66pw" path="res://Assets/Images/Kenney Particles Pack/circle_03.png" id="2_uuvuf"]
 [ext_resource type="PackedScene" uid="uid://b1s8lnh784nyp" path="res://Scenes/HurtBoxComponent.tscn" id="3_fvs4j"]
 [ext_resource type="Texture2D" uid="uid://dxiss6jbd8cn4" path="res://Assets/Images/heavy_soldier.svg" id="3_pxhjr"]
@@ -16,7 +17,7 @@
 [ext_resource type="Theme" uid="uid://jp1dpvh0j8ag" path="res://Assets/UIs/GeneralUITheme.theme" id="13_h3tx7"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_h3tx7"]
-radius = 16.0
+radius = 4.0
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_dewec"]
 size = Vector2(28, 28)
@@ -171,13 +172,20 @@ _data = {
 }
 
 [node name="Soldier" type="CharacterBody2D" unique_id=122261603 node_paths=PackedStringArray("weapon_component", "velocity_component", "hurt_box_component") groups=["Units"]]
-z_index = 5
 collision_layer = 4
 collision_mask = 5
 script = ExtResource("1_uuyjk")
 weapon_component = NodePath("WeaponComponent")
 velocity_component = NodePath("VelocityComponent")
 hurt_box_component = NodePath("HurtBoxComponent")
+
+[node name="Indicator" type="Sprite2D" parent="." unique_id=478930559]
+modulate = Color(0, 0, 0, 0.9607843)
+position = Vector2(0, 22)
+rotation = 0.2617994
+scale = Vector2(0.15, 0.15)
+skew = 1.0471975
+texture = ExtResource("2_jrkth")
 
 [node name="SelectableArea" parent="." unique_id=1493470753 instance=ExtResource("9_u8a5c")]
 position = Vector2(0, 12)
@@ -225,14 +233,13 @@ texture = ExtResource("2_uuvuf")
 position = Vector2(0, 8)
 shape = SubResource("CircleShape2D_h3tx7")
 
-[node name="StateMachine" parent="." unique_id=2132724321 instance=ExtResource("10_cdky8")]
+[node name="StateMachine" parent="." unique_id=2132724321 node_paths=PackedStringArray("entity", "nav_agent") instance=ExtResource("10_cdky8")]
+entity = NodePath("..")
+nav_agent = NodePath("../NavAgent")
 
 [node name="HurtBoxComponent" parent="." unique_id=547648606 node_paths=PackedStringArray("health_bar", "armor_bar") instance=ExtResource("3_fvs4j")]
 position = Vector2(0, 8)
-collision_layer = 4
-collision_mask = 0
 input_pickable = false
-monitoring = false
 health_point = 50
 health_bar = NodePath("../HealthBar")
 armor_bar = NodePath("../ArmorBar")
@@ -248,6 +255,12 @@ team_type = "Ally"
 [node name="VelocityComponent" parent="." unique_id=1399239819 node_paths=PackedStringArray("entity") instance=ExtResource("5_u8a5c")]
 entity = NodePath("..")
 move_speed = 100.0
+
+[node name="NavAgent" type="NavigationAgent2D" parent="." unique_id=217301008]
+debug_enabled = true
+debug_use_custom = true
+debug_path_custom_color = Color(0.54901963, 1, 0, 1)
+debug_path_custom_line_width = 1.0
 
 [node name="HealthBar" type="ProgressBar" parent="." unique_id=286023939]
 top_level = true

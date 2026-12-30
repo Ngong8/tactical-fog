@@ -1,14 +1,11 @@
 [gd_scene format=3 uid="uid://cvuft4rj0q27i"]
 
 [ext_resource type="Script" uid="uid://c3gfpfnffgrr2" path="res://Scripts/WeaponComponent.gd" id="1_8tob6"]
-[ext_resource type="Texture2D" uid="uid://x4jfih7pil53" path="res://Assets/Images/Kenney Particles Pack/Rotated/muzzle_01_rotated.png" id="2_61v8q"]
 [ext_resource type="AudioStream" uid="uid://b6yt5mn468lyq" path="res://Assets/SFX/Futuristic SMG Single Shot.wav" id="2_timji"]
 [ext_resource type="AudioStream" uid="uid://iqij7sc61scm" path="res://Assets/SFX/cg1.wav" id="3_3d6fe"]
 [ext_resource type="Texture2D" uid="uid://cxuf78pogssyq" path="res://Assets/Images/Scattergun.svg" id="3_qxt6d"]
-[ext_resource type="Texture2D" uid="uid://bh2tttjpgk2j" path="res://Assets/Images/Kenney Particles Pack/Rotated/muzzle_05_rotated.png" id="3_ufy4y"]
 [ext_resource type="Texture2D" uid="uid://cbwobawo407o4" path="res://Assets/Images/Piercinggun.svg" id="4_a4hrt"]
 [ext_resource type="AudioStream" uid="uid://bgvb2w1sn72lx" path="res://Assets/SFX/pistol.wav" id="4_rrqka"]
-[ext_resource type="Texture2D" uid="uid://buht0c8xpunri" path="res://Assets/Images/Kenney Particles Pack/Rotated/muzzle_02_rotated.png" id="5_5hjqr"]
 [ext_resource type="Texture2D" uid="uid://vdmqcck76l4u" path="res://Assets/Images/Autogun.svg" id="5_rrqka"]
 
 [sub_resource type="Animation" id="Animation_61v8q"]
@@ -73,42 +70,6 @@ tracks/4/keys = {
 "update": 0,
 "values": [Vector2(24, 4)]
 }
-tracks/5/type = "value"
-tracks/5/imported = false
-tracks/5/enabled = true
-tracks/5/path = NodePath("Graphics/Autogun/Muzzle5:visible")
-tracks/5/interp = 1
-tracks/5/loop_wrap = true
-tracks/5/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 1,
-"values": [false]
-}
-tracks/6/type = "value"
-tracks/6/imported = false
-tracks/6/enabled = true
-tracks/6/path = NodePath("Graphics/Scattergun/Muzzle2:visible")
-tracks/6/interp = 1
-tracks/6/loop_wrap = true
-tracks/6/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 1,
-"values": [false]
-}
-tracks/7/type = "value"
-tracks/7/imported = false
-tracks/7/enabled = true
-tracks/7/path = NodePath("Graphics/Piercinggun/Muzzle1:visible")
-tracks/7/interp = 1
-tracks/7/loop_wrap = true
-tracks/7/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 1,
-"values": [false]
-}
 
 [sub_resource type="Animation" id="Animation_ufy4y"]
 resource_name = "Shooting"
@@ -145,46 +106,10 @@ tracks/2/path = NodePath("Graphics/Piercinggun:position")
 tracks/2/interp = 1
 tracks/2/loop_wrap = true
 tracks/2/keys = {
-"times": PackedFloat32Array(0, 0.13, 0.27, 0.45, 0.5),
+"times": PackedFloat32Array(0, 0.05, 0.25, 0.45, 0.5),
 "transitions": PackedFloat32Array(1, -2, 1, -0.5, 1),
 "update": 0,
 "values": [Vector2(24, 4), Vector2(12, 4), Vector2(12, 4), Vector2(24, 4), Vector2(24, 4)]
-}
-tracks/3/type = "value"
-tracks/3/imported = false
-tracks/3/enabled = true
-tracks/3/path = NodePath("Graphics/Autogun/Muzzle5:visible")
-tracks/3/interp = 1
-tracks/3/loop_wrap = true
-tracks/3/keys = {
-"times": PackedFloat32Array(0, 0.15, 0.16, 0.5),
-"transitions": PackedFloat32Array(1, 1, 1, 1),
-"update": 1,
-"values": [true, true, false, false]
-}
-tracks/4/type = "value"
-tracks/4/imported = false
-tracks/4/enabled = true
-tracks/4/path = NodePath("Graphics/Scattergun/Muzzle2:visible")
-tracks/4/interp = 1
-tracks/4/loop_wrap = true
-tracks/4/keys = {
-"times": PackedFloat32Array(0, 0.18, 0.19, 0.5),
-"transitions": PackedFloat32Array(1, 1, 1, 1),
-"update": 1,
-"values": [true, true, false, false]
-}
-tracks/5/type = "value"
-tracks/5/imported = false
-tracks/5/enabled = true
-tracks/5/path = NodePath("Graphics/Piercinggun/Muzzle1:visible")
-tracks/5/interp = 1
-tracks/5/loop_wrap = true
-tracks/5/keys = {
-"times": PackedFloat32Array(0, 0.2, 0.21, 0.5),
-"transitions": PackedFloat32Array(1, 1, 1, 1),
-"update": 1,
-"values": [true, true, false, false]
 }
 
 [sub_resource type="Animation" id="Animation_a4hrt"]
@@ -230,52 +155,35 @@ script = ExtResource("1_8tob6")
 
 [node name="Autogun" type="Sprite2D" parent="Graphics" unique_id=1089774472]
 position = Vector2(16, 0)
+scale = Vector2(0.6, 0.6)
 texture = ExtResource("5_rrqka")
-
-[node name="Muzzle5" type="Sprite2D" parent="Graphics/Autogun" unique_id=516396406]
-visible = false
-self_modulate = Color(0.9882353, 1, 0.6039216, 1)
-position = Vector2(32, -2)
-scale = Vector2(0.1, 0.1)
-texture = ExtResource("3_ufy4y")
 
 [node name="Scattergun" type="Sprite2D" parent="Graphics" unique_id=1053704744]
 position = Vector2(20, 0)
-scale = Vector2(1.25, 1.25)
+scale = Vector2(0.7, 0.7)
 texture = ExtResource("3_qxt6d")
-
-[node name="Muzzle2" type="Sprite2D" parent="Graphics/Scattergun" unique_id=1946310252]
-visible = false
-self_modulate = Color(0.9882353, 1, 0.6039216, 1)
-position = Vector2(32, -1)
-scale = Vector2(0.1, 0.1)
-texture = ExtResource("5_5hjqr")
 
 [node name="Piercinggun" type="Sprite2D" parent="Graphics" unique_id=1391174472]
 position = Vector2(24, 4)
-scale = Vector2(1.5, 1.5)
+scale = Vector2(0.8, 0.8)
 texture = ExtResource("4_a4hrt")
-
-[node name="Muzzle1" type="Sprite2D" parent="Graphics/Piercinggun" unique_id=1262292204]
-visible = false
-self_modulate = Color(0.9882353, 1, 0.6039216, 1)
-position = Vector2(26, -3)
-scale = Vector2(0.06666667, 0.06666667)
-texture = ExtResource("2_61v8q")
 
 [node name="AutoGunSFX" type="AudioStreamPlayer2D" parent="." unique_id=1731937316 groups=["SFXs"]]
 stream = ExtResource("2_timji")
 volume_db = 5.0
+max_polyphony = 5
 bus = &"SFX"
 
 [node name="ScatterGunSFX" type="AudioStreamPlayer2D" parent="." unique_id=1086113703 groups=["SFXs"]]
 stream = ExtResource("3_3d6fe")
 volume_db = 5.0
+max_polyphony = 3
 bus = &"SFX"
 
 [node name="PiercingGunSFX" type="AudioStreamPlayer2D" parent="." unique_id=498036129 groups=["SFXs"]]
 stream = ExtResource("4_rrqka")
 volume_db = 5.0
+max_polyphony = 3
 bus = &"SFX"
 
 [node name="DelayTimer" type="Timer" parent="." unique_id=1529514756]

@@ -1,14 +1,15 @@
 [gd_scene format=3 uid="uid://cwljixurdi0qm"]
 
 [ext_resource type="Script" uid="uid://bpfbsuup6xgfs" path="res://Scripts/Boss.gd" id="1_6tp3b"]
+[ext_resource type="Texture2D" uid="uid://3n116hr12qyr" path="res://Assets/Images/Kenney Particles Pack/circle_05.png" id="2_0gjka"]
 [ext_resource type="Texture2D" uid="uid://bwdepey6d5txg" path="res://Assets/Images/heavy_enemy_soldier.svg" id="2_6tp3b"]
 [ext_resource type="PackedScene" uid="uid://b1s8lnh784nyp" path="res://Scenes/HurtBoxComponent.tscn" id="5_e6qxx"]
 [ext_resource type="PackedScene" uid="uid://cvuft4rj0q27i" path="res://Scenes/WeaponComponent.tscn" id="6_6njix"]
 [ext_resource type="PackedScene" uid="uid://cd8a2etqlpr6b" path="res://Scenes/VelocityComponent.tscn" id="7_gj2j4"]
 [ext_resource type="Theme" uid="uid://jp1dpvh0j8ag" path="res://Assets/UIs/GeneralUITheme.theme" id="8_sbogr"]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_tnnpc"]
-size = Vector2(50, 60)
+[sub_resource type="CircleShape2D" id="CircleShape2D_ouxnj"]
+radius = 6.0
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_dewec"]
 size = Vector2(60, 64)
@@ -92,7 +93,6 @@ _data = {
 }
 
 [node name="Boss" type="CharacterBody2D" unique_id=122261603 node_paths=PackedStringArray("velocity_component", "weapon_component", "hurt_box_component") groups=["Hostile", "Units"]]
-z_index = 5
 collision_layer = 4
 collision_mask = 5
 script = ExtResource("1_6tp3b")
@@ -100,19 +100,24 @@ velocity_component = NodePath("VelocityComponent")
 weapon_component = NodePath("WeaponComponent")
 hurt_box_component = NodePath("HurtBoxComponent")
 
+[node name="Indicator" type="Sprite2D" parent="." unique_id=1039962279]
+modulate = Color(0.99694544, 6.2329323e-06, 1.540184e-06, 0.9411765)
+position = Vector2(0, 52)
+rotation = 0.2617994
+scale = Vector2(0.4, 0.4)
+skew = 1.0471975
+texture = ExtResource("2_0gjka")
+
 [node name="HeavyEnemyGraphics" type="Sprite2D" parent="." unique_id=1065896671]
-scale = Vector2(2, 2)
+scale = Vector2(1.75, 1.75)
 texture = ExtResource("2_6tp3b")
 
 [node name="Col" type="CollisionShape2D" parent="." unique_id=1072709506]
 position = Vector2(0, 16)
-shape = SubResource("RectangleShape2D_tnnpc")
+shape = SubResource("CircleShape2D_ouxnj")
 
 [node name="HurtBoxComponent" parent="." unique_id=547648606 node_paths=PackedStringArray("health_bar", "armor_bar") instance=ExtResource("5_e6qxx")]
 position = Vector2(0, 8)
-collision_layer = 4
-collision_mask = 0
-monitoring = false
 own_name = "Enemy"
 class_type = "Heavy"
 health_point = 400
@@ -125,6 +130,7 @@ shape = SubResource("RectangleShape2D_dewec")
 debug_color = Color(0.972549, 0, 0, 0.41960785)
 
 [node name="WeaponComponent" parent="." unique_id=124421486 node_paths=PackedStringArray("entity") instance=ExtResource("6_6njix")]
+scale = Vector2(1.5, 1.5)
 entity = NodePath("..")
 team_type = "Enemy"
 
@@ -141,9 +147,9 @@ custom_minimum_size = Vector2(60, 0)
 anchors_preset = 5
 anchor_left = 0.5
 anchor_right = 0.5
-offset_left = -40.0
+offset_left = -1000.0
 offset_top = -90.0
-offset_right = 40.0
+offset_right = -920.0
 offset_bottom = -70.0
 grow_horizontal = 2
 theme = ExtResource("8_sbogr")
@@ -169,9 +175,9 @@ custom_minimum_size = Vector2(60, 0)
 anchors_preset = 5
 anchor_left = 0.5
 anchor_right = 0.5
-offset_left = -40.0
+offset_left = -1000.0
 offset_top = -102.0
-offset_right = 40.0
+offset_right = -920.0
 offset_bottom = -90.0
 grow_horizontal = 2
 theme = ExtResource("8_sbogr")
